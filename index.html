@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOA Hub: records, approvals and dues your HOA owns</title>
+<meta name="description" content="HOA Hub gives your board its own system for invoices, dues, insurance, meetings and records. Buy it once and your HOA owns it. Your management company works inside it as a guest.">
+<meta property="og:title" content="HOA Hub: your HOA's records belong to your HOA">
+<meta property="og:description" content="One price, owned by your HOA. Invoice approvals, dues, insurance, meetings and records, with the board in control. Try the click-through demo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://connect2localbusinesses.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213D; --ink-2:#3B4660; --ink-3:#5E6880;
+  --vellum:#F2F4EF; --paper:#FFFFFF; --line:#C8D1CB; --line-2:#DDE3DE;
+  --teal:#0F766E; --teal-d:#0B5C56; --teal-l:#D3EAE6;
+  --gold:#B7791F; --gold-l:#F6E7C8;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--vellum);color:var(--ink);font:400 17px/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"tnum" 0}
+a{color:var(--teal-d)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+
+/* Nav */
+.nav{display:flex;align-items:center;gap:28px;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand svg{flex:none}
+.nav nav{display:flex;gap:24px;margin-left:auto;align-items:center}
+.nav nav a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font:700 16px/1 "Public Sans",sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#0c1528}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:#fff}
+.nav .btn{min-height:40px;padding:9px 18px;font-size:14px}
+.nav nav a.btn-ink,.nav nav a.btn-ink:hover{color:#fff}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;padding-top:36px;padding-bottom:72px}
+.hero h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:.98;letter-spacing:-.035em;margin:0 0 26px;max-width:11ch}
+.hero .lede{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:34em;margin:0 0 32px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .fine{margin:22px 0 0;font-size:15px;color:var(--ink-3)}
+.hero .fine strong{color:var(--ink)}
+
+.map{position:relative}
+.plat{display:block;width:100%;height:auto}
+.plat .road{fill:#E3E8E2}
+.plat .amen{fill:#E7EAE3;stroke:var(--line);stroke-width:1}
+.plat .pool{fill:#BFDFE6;stroke:#9CC9D3}
+.plat .pond{fill:#C9E1E6;stroke:#A9CDD5}
+.plat .amen-t,.plat .entry{font:600 11px "Public Sans",sans-serif;fill:var(--ink-3)}
+.plat .lot{fill:var(--paper);stroke:#9AA79F;stroke-width:.8}
+.plat .lot.on{fill:var(--teal-l);stroke:#8DBDB5}
+.plat .lot.mark{fill:var(--teal);stroke:var(--teal-d)}
+.plat .lot.due{fill:var(--gold);stroke:#8C5A12}
+@media (prefers-reduced-motion:no-preference){
+  .plat .lot{animation:lot .5s both;animation-delay:var(--d)}
+  @keyframes lot{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .plat .lot{transform-box:fill-box}
+  .note{animation:note .5s 1.5s both}
+  .note.n2{animation-delay:1.8s}.note.n3{animation-delay:2.1s}
+  @keyframes note{from{opacity:0}to{opacity:1}}
+}
+.note{position:absolute;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.35;max-width:220px;box-shadow:3px 3px 0 var(--ink)}
+.note b{display:block;font-size:14px}
+.note::before{content:"";position:absolute;width:2px;background:var(--ink)}
+.mapbox{position:relative;margin:84px 0 0}
+.note.n1{left:calc(12.42% - 22px);bottom:calc(100% - 9.66% + 12px)}
+.note.n1::before{left:14px;top:100%;height:12px;width:2px}
+.note.n2{left:calc(29.63% + 26px);top:calc(48.58% - 21px)}
+.note.n2::before{right:100%;top:20px;height:2px;width:22px}
+.note.n3{left:calc(12.54% - 20px);top:calc(78.12% + 14px)}
+.note.n3::before{left:18px;bottom:100%;height:14px;width:2px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:84px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--ink-2)}
+.legend li{display:flex;align-items:center;gap:7px}
+.sw{width:11px;height:20px;border-radius:2px;border:1px solid #8DA59C;display:inline-block}
+.sw.on{background:var(--teal-l)}.sw.off{background:#fff}.sw.due{background:var(--gold);border-color:#8C5A12}
+
+/* Sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;max-width:18ch}
+.intro{font-size:19px;color:var(--ink-2);max-width:40em;margin:0 0 44px}
+
+/* Who holds the records */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:var(--r);background:#fff;overflow:hidden}
+.compare>div{padding:30px 32px}
+.compare>div+div{border-left:2px solid var(--ink);background:var(--ink);color:#fff}
+.compare h3{font-size:20px;margin:0 0 14px;letter-spacing:-.01em}
+.compare ul{margin:0;padding:0;list-style:none}
+.compare li{padding:12px 0;border-top:1px solid var(--line-2);font-size:16.5px}
+.compare>div+div li{border-top-color:#2B3958}
+.compare li:first-child{border-top:0;padding-top:0}
+
+/* Features by role */
+.roles{display:grid;gap:0}
+.role{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding:34px 0;border-top:1px solid var(--line)}
+.role:first-child{border-top:2px solid var(--ink)}
+.role h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.role .who{color:var(--ink-3);font-size:15px;margin:0}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin:0}
+.feats dt{font-weight:700;font-size:17px;margin:0 0 4px}
+.feats dd{margin:0;color:var(--ink-2);font-size:16px;line-height:1.55}
+
+/* Switch moment */
+.switch{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
+.toggle-card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.toggle-card .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.toggle-card b{font-size:17px}
+.state{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#DCEFE9;color:var(--teal-d)}
+.state.off{background:#FBE4E1;color:#A3271B}
+.toggle-card p{margin:12px 0 18px;color:var(--ink-2);font-size:15px}
+.toggle-card button{width:100%}
+.toggle-card .after{margin:14px 0 0;font-size:14px;color:var(--ink-3);min-height:1.5em}
+
+/* Steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}
+.steps li::before{content:counter(s);display:block;font-weight:900;font-size:44px;line-height:1;letter-spacing:-.04em;margin-bottom:14px;color:var(--teal)}
+.steps h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+.steps p{margin:0;color:var(--ink-2);font-size:16px}
+
+/* Pricing */
+.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:#fff}
+.price .main{padding:40px}
+.price .amt{font-weight:900;font-size:clamp(60px,7vw,96px);letter-spacing:-.05em;line-height:.9;font-feature-settings:"tnum" 1;margin:4px 0 10px}
+.price .amt small{font-size:22px;letter-spacing:0;font-weight:700;margin-left:6px;color:var(--ink-2)}
+.price .main p{margin:0 0 24px;color:var(--ink-2);font-size:17px;max-width:30em}
+.price ul{margin:0 0 28px;padding:0;list-style:none}
+.price li{padding:9px 0 9px 30px;position:relative;border-top:1px solid var(--line-2)}
+.price li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
+.price .side{padding:40px;background:var(--vellum);border-left:2px solid var(--ink)}
+.price .side h3{font-size:22px;margin:0 0 4px}
+.price .side .amt2{font-weight:900;font-size:40px;letter-spacing:-.03em;margin:8px 0 12px;font-feature-settings:"tnum" 1}
+.price .side .amt2 small{font-size:17px;font-weight:700;color:var(--ink-2);letter-spacing:0}
+.price .side p{color:var(--ink-2);margin:0 0 14px;font-size:16px}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:19px;padding:18px 40px 18px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:26px;width:10px;height:10px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:31px}
+.faq details p{margin:0 0 20px;color:var(--ink-2);max-width:40em}
+
+/* Final */
+.final{background:var(--ink);color:#fff;border:0}
+.final h2{color:#fff;max-width:16ch}
+.final p{color:#C9D1E3;font-size:19px;max-width:36em;margin:0 0 32px}
+.final .btn-ink{background:#fff;color:var(--ink);border-color:#fff}
+.final .btn-line{color:#fff;border-color:#fff}
+.final .btn-line:hover{background:#1E2D50}
+.contact{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:36px;font-size:17px}
+.contact a{color:#fff;font-weight:600}
+footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;border-top:1px solid #2B3958}
+
+@media (max-width:960px){
+  .hero,.switch,.price{grid-template-columns:1fr}
+  .hero{gap:28px;padding-top:32px}
+  .role{grid-template-columns:1fr;gap:14px}
+  .steps{grid-template-columns:1fr 1fr}
+  .price .side{border-left:0;border-top:2px solid var(--ink)}
+  .nav nav a:not(.btn){display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:64px 0}
+  .compare{grid-template-columns:1fr}
+  .compare>div+div{border-left:0;border-top:2px solid var(--ink)}
+  .feats,.steps{grid-template-columns:1fr}
+  .note{font-size:12.5px;max-width:170px;padding:7px 9px}
+  .note b{font-size:13px}
+  .note{max-width:180px}
+  .mapbox{margin-top:78px}
+  .price .main,.price .side{padding:28px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav">
+  <a class="brand" href="/" aria-label="HOA Hub home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"/><path d="M8 16.5 17 9l9 7.5V25a1 1 0 0 1-1 1h-5v-6h-6v6H9a1 1 0 0 1-1-1z" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linejoin="round"/></svg>
+    HOA Hub
+  </a>
+  <nav aria-label="Main">
+    <a href="#features">What it does</a>
+    <a href="#buying">How buying works</a>
+    <a href="#price">Price</a>
+    <a href="#faq">Questions</a>
+    <a class="btn btn-ink" href="/demo/">Try the demo</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <h1>Your HOA's records belong to your HOA.</h1>
+    <p class="lede">HOA Hub is the board's own system for invoices, dues, insurance, meetings and records. Buy it once and your HOA owns it. Your management company works inside it as a guest, and the board can take that access away with one switch.</p>
+    <div class="cta-row">
+      <a class="btn btn-ink" href="/demo/">Try the click-through demo</a>
+      <a class="btn btn-line" href="#contact">Talk to Dan</a>
+    </div>
+    <p class="fine"><strong>$2,999 one time.</strong> No monthly fee to keep using it.</p>
+  </div>
+  <figure class="map" style="margin:0">
+    <div class="mapbox">
+    <svg class="plat" viewBox="0 0 640 352" role="img" aria-labelledby="platT platD"><title id="platT">Site plan of a 186-home community</title><desc id="platD">Each rectangle is a home. Shaded homes have an owner insurance policy on file; Unit 3 is past due on dues; the clubhouse hosts the next board meeting.</desc><rect class="road" x="10" y="12" width="620" height="18" rx="9"/><rect class="road" x="10" y="101" width="620" height="18" rx="9"/><rect class="road" x="10" y="190" width="620" height="18" rx="9"/><rect class="road" x="10" y="279" width="620" height="18" rx="9"/><rect class="road" x="10" y="12" width="18" height="285" rx="9"/><rect class="road" x="612" y="12" width="18" height="285" rx="9"/><rect class="road" x="311.0" y="288" width="18" height="64"/><rect class="amen" x="36.0" y="212" width="88.5" height="63" rx="4"/><text class="amen-t" x="80.25" y="249" text-anchor="middle">Clubhouse</text><rect class="amen" x="131.9" y="212" width="88.5" height="63" rx="4"/><rect class="pool" x="143.9" y="224" width="64.5" height="39" rx="8"/><ellipse class="pond" cx="559.75" cy="49.0" rx="42.25" ry="14.0"/><g class="lots" id="lots"></g><text class="entry" x="335.0" y="346">Main entrance</text></svg>
+    <div class="note n1" aria-hidden="true"><b>Unit 3</b>94 days behind. Board referred it to the attorney.</div>
+    <div class="note n2" aria-hidden="true"><b>Unit 112</b>Home insurance on file through March.</div>
+    <div class="note n3" aria-hidden="true"><b>Clubhouse, Thursday 6:30</b>Board meeting notice sent to all 186 homes.</div>
+    </div>
+    <ul class="legend" aria-label="Map key">
+      <li><span class="sw on"></span>Owner's policy on file (141 homes)</li>
+      <li><span class="sw off"></span>No policy on file</li>
+      <li><span class="sw due"></span>Past due on dues</li>
+    </ul>
+  </figure>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>If your management company left tomorrow, what would you keep?</h2>
+    <p class="intro">For most boards, the honest answer is "whatever they hand back." The invoices, the approvals, the owner contacts and years of history sit in the manager's portal. HOA Hub moves them to the HOA.</p>
+    <div class="compare">
+      <div>
+        <h3>A typical manager's portal</h3>
+        <ul>
+          <li>Records live in software the management company controls</li>
+          <li>Invoices get paid, and the board finds out afterward</li>
+          <li>Monthly or per-door fees for as long as you use it</li>
+          <li>Changing managers means starting over</li>
+        </ul>
+      </div>
+      <div>
+        <h3>HOA Hub</h3>
+        <ul>
+          <li>The HOA owns its copy and can export everything any time</li>
+          <li>Invoices wait for the number of directors your rule requires</li>
+          <li>One price, paid once</li>
+          <li>Changing managers is a switch, and every record stays</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>One place for everyone, each seeing only their part</h2>
+    <p class="intro">Board members, owners, tenants, the manager, the bookkeeper and the attorney each sign in to the same HOA Hub. What they can see and do depends on who they are, and every change is logged with a name and a time.</p>
+    <div class="roles">
+      <div class="role">
+        <div><h3>The board</h3><p class="who">Presidents, treasurers, directors</p></div>
+        <dl class="feats">
+          <div><dt>Invoice approvals</dt><dd>Set your own rule, like two directors for anything over $1,000. Nothing is marked approved until enough of you sign off.</dd></div>
+          <div><dt>Dues and delinquencies</dt><dd>See who is behind and by how long, straight from the bank's report, and record every reminder, payment plan and attorney referral.</dd></div>
+          <div><dt>Insurance</dt><dd>HOA policies with renewal reminders at 90, 60 and 30 days, every owner's policy on file, and vendor certificates that warn before they lapse.</dd></div>
+          <div><dt>Meetings and notices</dt><dd>Agendas, reminders before the notice deadline, and proof of when each home was notified by email or letter.</dd></div>
+          <div><dt>Projects and quotes</dt><dd>Collect quotes, compare them side by side, choose one and track the work to the final cost.</dd></div>
+          <div><dt>Full export</dt><dd>Download every record and every file as one zip, whenever the board wants it.</dd></div>
+        </dl>
+      </div>
+      <div class="role">
+        <div><h3>Owners and tenants</h3><p class="who">Every home in the community</p></div>
+        <dl class="feats">
+          <div><dt>Pay dues</dt><dd>One button that opens the HOA's own bank payment page.</dd></div>
+          <div><dt>Notices and documents</dt><dd>Meeting notices, governing documents, rules and forms in one place on their phone.</dd></div>
+          <div><dt>Parking passes</dt><dd>Request a guest or resident pass. Security can check any plate from a private link.</dd></div>
+          <div><dt>Home insurance</dt><dd>Owners upload their declarations page and get a reminder before it ends. Only the board sees it.</dd></div>
+        </dl>
+      </div>
+      <div class="role">
+        <div><h3>Manager and bookkeeper</h3><p class="who">Guests the board invites</p></div>
+        <dl class="feats">
+          <div><dt>Send for approval</dt><dd>Vendor invoices and other payments, like owner refunds, go to the board with the backup attached.</dd></div>
+          <div><dt>Ready for the books</dt><dd>The bookkeeper downloads approved and paid items as a spreadsheet and marks each one entered.</dd></div>
+          <div><dt>Delinquency report</dt><dd>Upload the bank's aging report each month and the board is told right away.</dd></div>
+          <div><dt>Only what's shared</dt><dd>Managers see the threads the board shares with them, and nothing marked board-only.</dd></div>
+        </dl>
+      </div>
+      <div class="role">
+        <div><h3>The attorney</h3><p class="who">Your association's counsel</p></div>
+        <dl class="feats">
+          <div><dt>Privileged threads</dt><dd>Board and attorney conversations that management and owners never see.</dd></div>
+          <div><dt>Collections referrals</dt><dd>When the board refers a past-due account, the attorney is notified with the full history.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap switch">
+    <div>
+      <h2>The board holds the keys</h2>
+      <p class="intro" style="margin-bottom:0">Every management login can be turned off at once. Their access ends; the HOA's invoices, approvals, documents and history all stay right where they are. Turn it back on just as easily, or invite a new company the same day.</p>
+    </div>
+    <div class="toggle-card" aria-live="polite">
+      <div class="row"><b>Management company access</b><span class="state" id="mgmtState">Active</span></div>
+      <p>3 people from Sample Management Co.</p>
+      <button class="btn btn-ink" id="mgmtBtn" type="button">Remove management access</button>
+      <p class="after" id="mgmtAfter"></p>
+    </div>
+  </div>
+</section>
+
+<section id="buying">
+  <div class="wrap">
+    <h2>How buying works</h2>
+    <p class="intro">Your board or accountant enters your HOA's information. Nobody outside the HOA needs to handle it.</p>
+    <ol class="steps">
+      <li><h3>Try the demo</h3><p>Click through it as a board member, an owner, the manager and the bookkeeper.</p></li>
+      <li><h3>Buy it once</h3><p>$2,999, and your HOA owns its copy of HOA Hub.</p></li>
+      <li><h3>Set it up</h3><p>Add your homes, then invite the board, owners, manager, bookkeeper and attorney by email.</p></li>
+      <li><h3>Keep it current</h3><p>Add the yearly updates plan if you want new features and help as they come.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <h2>One price. Yours to keep.</h2>
+    <p class="intro">No per-door fees and no monthly bill to keep your records.</p>
+    <div class="price">
+      <div class="main">
+        <div class="amt">$2,999<small>one time</small></div>
+        <p>Everything on this page, for every home and every person your HOA invites.</p>
+        <ul>
+          <li>Invoice approvals with your board's own rule</li>
+          <li>Dues and delinquency tracking from your bank's report</li>
+          <li>HOA, owner and vendor insurance tracking</li>
+          <li>Meetings, notices and proof of delivery</li>
+          <li>Records vault, parking passes, projects and quotes</li>
+          <li>Logins for owners, tenants, manager, bookkeeper and attorney</li>
+          <li>Activity log and full export at any time</li>
+        </ul>
+        <a class="btn btn-ink" href="#contact">Talk to Dan about your HOA</a>
+      </div>
+      <div class="side">
+        <h3>Updates and support</h3>
+        <p>Optional</p>
+        <div class="amt2">$499<small> a year</small></div>
+        <p>New features as they're released, fixes, and help when your board has a question.</p>
+        <p>Skip it and HOA Hub keeps working exactly as it does the day you buy it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap"><div class="faq">
+    <h2>Questions boards ask</h2>
+    <details><summary>Do we have to fire our management company?</summary><p>No. Most boards keep their manager and invite them in. The difference is that the work happens in a system the HOA owns, and the board approves what gets paid.</p></details>
+    <details><summary>Is this a subscription?</summary><p>No. You pay $2,999 once and the HOA owns its copy. The $499 yearly updates plan is optional.</p></details>
+    <details><summary>Who enters our information?</summary><p>Your board or your accountant. You add your homes, then invite people by email. Owners set their own passwords.</p></details>
+    <details><summary>Does it take dues payments?</summary><p>Owners keep paying the way they do now. HOA Hub puts a Pay dues button on every owner's home screen that opens your bank's payment page, and the bookkeeper uploads the monthly delinquency report so the board can see who is behind.</p></details>
+    <details><summary>Will older owners be able to use it?</summary><p>It works in any phone or computer browser, with large text and plain wording. Owners who prefer paper can keep getting notices by mail, and the board sees who needs a letter.</p></details>
+    <details><summary>Can we get our data out?</summary><p>Yes. A board admin can download every record and every uploaded file as one zip at any time.</p></details>
+  </div></div>
+</section>
+
+<section class="final" id="contact">
+  <div class="wrap">
+    <h2>See it with your own HOA in mind</h2>
+    <p>Click through the demo, then call or email. HOA Hub was built by Dan Marteen, a sitting HOA board president who wanted his own board to have this.</p>
+    <div class="cta-row">
+      <a class="btn btn-ink" href="/demo/">Try the click-through demo</a>
+      <a class="btn btn-line" href="mailto:danmarteen@gmail.com?subject=HOA%20Hub%20for%20our%20HOA">Email Dan</a>
+    </div>
+    <div class="contact">
+      <span>Call or text <a href="tel:+16318809447">631-880-9447</a></span>
+      <span>Email <a href="mailto:danmarteen@gmail.com">danmarteen@gmail.com</a></span>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">HOA Hub. Built for HOA boards on Florida's Treasure Coast and beyond.</div></footer>
+
+<script>
+(function(){
+  var g=document.getElementById('lots');if(!g)return;
+  var on={};[1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,23,24,25,26,27,28,29,33,36,38,39,40,41,42,44,45,47,49,50,51,52,54,55,56,58,59,60,61,62,63,64,67,68,71,73,74,75,76,77,78,79,81,82,83,84,85,87,88,89,92,94,98,100,101,102,103,104,105,106,109,110,113,114,115,117,118,119,120,121,122,123,124,126,127,128,129,130,131,132,133,134,135,137,138,139,140,141,142,143,144,146,147,149,150,151,152,153,154,155,156,157,158,159,160,161,164,165,167,169,171,173,175,177,178,179,180,181,182,183,185,186].forEach(function(u){on[u]=1});
+  var rows=[[0,34],[0,67],[1,123],[1,156],[2,212],[2,245]],skip={'34,5':1,'212,0':1,'212,1':1,'245,0':1,'245,1':1},u=1,h='';
+  rows.forEach(function(r){for(var c=0;c<6;c++){if(skip[r[1]+','+c])continue;var x0=36+c*95.9+(r[0]===1?6:0);
+    for(var k=0;k<6;k++){var x=Math.round((x0+k*15)*10)/10,cls='lot'+(u===3?' due':u===112?' mark':on[u]?' on':'');
+      h+='<rect class="'+cls+'" style="--d:'+Math.round(r[1]*2.2+x*0.9)+'ms" x="'+x+'" y="'+r[1]+'" width="13.5" height="30" rx="1.5"><title>Unit '+u+'</title></rect>';u++;}}});
+  g.innerHTML=h;
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('mgmtBtn'),st=document.getElementById('mgmtState'),after=document.getElementById('mgmtAfter'),on=true;
+  btn.addEventListener('click',function(){
+    on=!on;
+    st.textContent=on?'Active':'Removed'; st.classList.toggle('off',!on);
+    btn.textContent=on?'Remove management access':'Restore management access';
+    btn.className=on?'btn btn-ink':'btn btn-line';
+    after.textContent=on?'Access restored. Nothing was lost while it was off.':'3 logins turned off. 1,284 records stay with the HOA.';
+  });
+})();
+</script>
+</body>
+</html>
