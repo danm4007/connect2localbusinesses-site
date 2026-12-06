@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HOA Hub: records, approvals and dues your HOA owns</title>
-<meta name="description" content="HOA Hub gives your board its own system for invoices, dues, insurance, meetings and records. Buy it once and your HOA owns it. Your management company works inside it as a guest.">
+<title>HOA Hub: records, approvals and dues your HOA owns | Custom HOA apps</title>
+<meta name="description" content="HOA Hub gives your board its own system for invoices, dues, insurance, meetings, architectural requests, topic threads and records. Buy it once and your HOA owns it. Custom HOA apps also available.">
 <meta property="og:title" content="HOA Hub: your HOA's records belong to your HOA">
-<meta property="og:description" content="One price, owned by your HOA. Invoice approvals, dues, insurance, meetings and records, with the board in control. Try the click-through demo.">
+<meta property="og:description" content="One price, owned by your HOA. Invoice approvals, topic threads, architectural requests and records, with the board in control. Custom HOA apps available. Try the demo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://connect2localbusinesses.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,26 +14,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#14213D; --ink-2:#3B4660; --ink-3:#5E6880;
-  --vellum:#F2F4EF; --paper:#FFFFFF; --line:#C8D1CB; --line-2:#DDE3DE;
-  --teal:#0F766E; --teal-d:#0B5C56; --teal-l:#D3EAE6;
-  --gold:#B7791F; --gold-l:#F6E7C8;
-  --r:10px;
-}
+:root{--ink:#14213D;--ink-2:#3B4660;--ink-3:#5E6880;--vellum:#F2F4EF;--paper:#FFFFFF;--line:#C8D1CB;--line-2:#DDE3DE;--teal:#0F766E;--teal-d:#0B5C56;--teal-l:#D3EAE6;--gold:#B7791F;--gold-l:#F6E7C8;--r:10px}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--vellum);color:var(--ink);font:400 17px/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"tnum" 0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--vellum);color:var(--ink);font:400 17px/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--teal-d)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
-
-/* Nav */
 .nav{display:flex;align-items:center;gap:28px;padding-top:22px;padding-bottom:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .brand svg{flex:none}
-.nav nav{display:flex;gap:24px;margin-left:auto;align-items:center}
+.nav nav{display:flex;gap:22px;margin-left:auto;align-items:center}
 .nav nav a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px}
 .nav nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font:700 16px/1 "Public Sans",sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
@@ -43,15 +35,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .btn-line:hover{background:#fff}
 .nav .btn{min-height:40px;padding:9px 18px;font-size:14px}
 .nav nav a.btn-ink,.nav nav a.btn-ink:hover{color:#fff}
-
-/* Hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;padding-top:36px;padding-bottom:72px}
 .hero h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:.98;letter-spacing:-.035em;margin:0 0 26px;max-width:11ch}
 .hero .lede{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:34em;margin:0 0 32px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .hero .fine{margin:22px 0 0;font-size:15px;color:var(--ink-3)}
 .hero .fine strong{color:var(--ink)}
-
 .map{position:relative}
 .plat{display:block;width:100%;height:auto}
 .plat .road{fill:#E3E8E2}
@@ -85,13 +74,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .legend li{display:flex;align-items:center;gap:7px}
 .sw{width:11px;height:20px;border-radius:2px;border:1px solid #8DA59C;display:inline-block}
 .sw.on{background:var(--teal-l)}.sw.off{background:#fff}.sw.due{background:var(--gold);border-color:#8C5A12}
-
-/* Sections */
 section{padding:88px 0;border-top:1px solid var(--line)}
 h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;max-width:18ch}
 .intro{font-size:19px;color:var(--ink-2);max-width:40em;margin:0 0 44px}
-
-/* Who holds the records */
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:var(--r);background:#fff;overflow:hidden}
 .compare>div{padding:30px 32px}
 .compare>div+div{border-left:2px solid var(--ink);background:var(--ink);color:#fff}
@@ -100,8 +85,6 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .compare li{padding:12px 0;border-top:1px solid var(--line-2);font-size:16.5px}
 .compare>div+div li{border-top-color:#2B3958}
 .compare li:first-child{border-top:0;padding-top:0}
-
-/* Features by role */
 .roles{display:grid;gap:0}
 .role{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding:34px 0;border-top:1px solid var(--line)}
 .role:first-child{border-top:2px solid var(--ink)}
@@ -110,8 +93,7 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .feats{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin:0}
 .feats dt{font-weight:700;font-size:17px;margin:0 0 4px}
 .feats dd{margin:0;color:var(--ink-2);font-size:16px;line-height:1.55}
-
-/* Switch moment */
+.new{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--gold-l);color:#7A4A0B;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
 .switch{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
 .toggle-card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
 .toggle-card .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -121,15 +103,36 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .toggle-card p{margin:12px 0 18px;color:var(--ink-2);font-size:15px}
 .toggle-card button{width:100%}
 .toggle-card .after{margin:14px 0 0;font-size:14px;color:var(--ink-3);min-height:1.5em}
-
-/* Steps */
+.tablewrap{overflow-x:auto;border:2px solid var(--ink);border-radius:var(--r);background:#fff}
+.cmp{width:100%;border-collapse:collapse;min-width:820px;font-size:15.5px}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line-2)}
+.cmp thead th{border-top:0;background:var(--vellum);font-size:14px;color:var(--ink-2);font-weight:700}
+.cmp thead th small{display:block;font-weight:500;color:var(--ink-3);margin-top:2px}
+.cmp th[scope=row]{font-weight:700;width:19%}
+.cmp .us{background:#EAF5F2;font-weight:600}
+.cmp thead th.us{background:var(--ink);color:#fff}
+.cmp thead th.us small{color:#C9D1E3}
+.cmp .yes::before{content:"\2713\00a0";color:var(--teal);font-weight:900}
+.cmp .no::before{content:"\2013\00a0";color:var(--ink-3);font-weight:900}
+.fair{margin:18px 0 0;color:var(--ink-3);font-size:14.5px;max-width:60em}
+.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-radius:var(--r);background:#fff;margin:36px 0 0;overflow:hidden}
+.cost>div{padding:24px 26px;border-left:1px solid var(--line)}
+.cost>div:first-child{border-left:0}
+.cost .n{font-weight:900;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.04em;line-height:1;font-feature-settings:"tnum" 1}
+.cost .l{margin:8px 0 0;color:var(--ink-2);font-size:15px}
+.cost .hl{background:var(--ink);color:#fff}
+.cost .hl .l{color:#C9D1E3}
+.custom{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start}
+.custom ul{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.custom li{padding:16px 0;border-bottom:1px solid var(--line)}
+.custom li b{display:block;font-size:18px;margin-bottom:2px}
+.custom li span{color:var(--ink-2);font-size:16px}
+.custom .lead p{color:var(--ink-2);font-size:18px;margin:0 0 18px;max-width:34em}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
 .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}
 .steps li::before{content:counter(s);display:block;font-weight:900;font-size:44px;line-height:1;letter-spacing:-.04em;margin-bottom:14px;color:var(--teal)}
 .steps h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
 .steps p{margin:0;color:var(--ink-2);font-size:16px}
-
-/* Pricing */
 .price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:#fff}
 .price .main{padding:40px}
 .price .amt{font-weight:900;font-size:clamp(60px,7vw,96px);letter-spacing:-.05em;line-height:.9;font-feature-settings:"tnum" 1;margin:4px 0 10px}
@@ -143,8 +146,7 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .price .side .amt2{font-weight:900;font-size:40px;letter-spacing:-.03em;margin:8px 0 12px;font-feature-settings:"tnum" 1}
 .price .side .amt2 small{font-size:17px;font-weight:700;color:var(--ink-2);letter-spacing:0}
 .price .side p{color:var(--ink-2);margin:0 0 14px;font-size:16px}
-
-/* FAQ */
+.price .side hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .faq{max-width:820px}
 .faq details{border-top:1px solid var(--line);padding:4px 0}
 .faq details:last-child{border-bottom:1px solid var(--line)}
@@ -153,8 +155,6 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .faq summary::after{content:"";position:absolute;right:8px;top:26px;width:10px;height:10px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(-135deg);top:31px}
 .faq details p{margin:0 0 20px;color:var(--ink-2);max-width:40em}
-
-/* Final */
 .final{background:var(--ink);color:#fff;border:0}
 .final h2{color:#fff;max-width:16ch}
 .final p{color:#C9D1E3;font-size:19px;max-width:36em;margin:0 0 32px}
@@ -164,14 +164,17 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .contact{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:36px;font-size:17px}
 .contact a{color:#fff;font-weight:600}
 footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;border-top:1px solid #2B3958}
-
 @media (max-width:960px){
-  .hero,.switch,.price{grid-template-columns:1fr}
+  .hero,.switch,.price,.custom{grid-template-columns:1fr}
   .hero{gap:28px;padding-top:32px}
+  .custom{gap:28px}
   .role{grid-template-columns:1fr;gap:14px}
   .steps{grid-template-columns:1fr 1fr}
   .price .side{border-left:0;border-top:2px solid var(--ink)}
   .nav nav a:not(.btn){display:none}
+  .cost{grid-template-columns:1fr}
+  .cost>div{border-left:0;border-top:1px solid var(--line)}
+  .cost>div:first-child{border-top:0}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -180,9 +183,8 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
   .compare{grid-template-columns:1fr}
   .compare>div+div{border-left:0;border-top:2px solid var(--ink)}
   .feats,.steps{grid-template-columns:1fr}
-  .note{font-size:12.5px;max-width:170px;padding:7px 9px}
+  .note{font-size:12.5px;max-width:180px;padding:7px 9px}
   .note b{font-size:13px}
-  .note{max-width:180px}
   .mapbox{margin-top:78px}
   .price .main,.price .side{padding:28px}
 }
@@ -196,11 +198,12 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     HOA Hub
   </a>
   <nav aria-label="Main">
-    <a href="#features">What it does</a>
-    <a href="#buying">How buying works</a>
+    <a href="#features">Features</a>
+    <a href="#compare">How it compares</a>
+    <a href="#custom">Custom apps</a>
     <a href="#price">Price</a>
     <a href="#faq">Questions</a>
-    <a class="btn btn-ink" href="/demo/">Try the demo</a>
+    <a class="btn btn-ink" href="/features/">Try the demo</a>
   </nav>
 </header>
 
@@ -208,12 +211,12 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
 <div class="wrap hero">
   <div>
     <h1>Your HOA's records belong to your HOA.</h1>
-    <p class="lede">HOA Hub is the board's own system for invoices, dues, insurance, meetings and records. Buy it once and your HOA owns it. Your management company works inside it as a guest, and the board can take that access away with one switch.</p>
+    <p class="lede">HOA Hub is the board's own system for invoices, dues, insurance, meetings, architectural requests, topic threads and records. Buy it once and your HOA owns it. Your management company works inside it as a guest, and the board can take that access away with one switch. Need something different? I also build custom HOA apps.</p>
     <div class="cta-row">
-      <a class="btn btn-ink" href="/demo/">Try the click-through demo</a>
-      <a class="btn btn-line" href="#contact">Talk to Dan</a>
+      <a class="btn btn-ink" href="/features/">Open the interactive demo</a>
+      <a class="btn btn-line" href="#custom">Ask about a custom app</a>
     </div>
-    <p class="fine"><strong>$2,999 one time.</strong> No monthly fee to keep using it.</p>
+    <p class="fine"><strong>$4,999 one time.</strong> No monthly fee to keep using it. Works for self-managed HOAs and HOAs with a management company.</p>
   </div>
   <figure class="map" style="margin:0">
     <div class="mapbox">
@@ -261,15 +264,21 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
   <div class="wrap">
     <h2>One place for everyone, each seeing only their part</h2>
     <p class="intro">Board members, owners, tenants, the manager, the bookkeeper and the attorney each sign in to the same HOA Hub. What they can see and do depends on who they are, and every change is logged with a name and a time.</p>
+    <p><a class="btn btn-ink" href="/features/">Explore the sample dashboard</a></p>
     <div class="roles">
       <div class="role">
         <div><h3>The board</h3><p class="who">Presidents, treasurers, directors</p></div>
         <dl class="feats">
           <div><dt>Invoice approvals</dt><dd>Set your own rule, like two directors for anything over $1,000. Nothing is marked approved until enough of you sign off.</dd></div>
+          <div><dt>Topic threads <span class="new">New</span></dt><dd>One thread per topic, like the roof, the pool or the audit. Choose who sees each one: board only, board and manager, board and attorney, or everyone. Record the decision right in the thread.</dd></div>
+          <div><dt>To-do alerts <span class="new">New</span></dt><dd>Action lists for the board and the manager, with who does what and by when. Everyone involved gets notified, and people reply "done" in the thread.</dd></div>
+          <div><dt>Architectural requests <span class="new">New</span></dt><dd>Owners apply with the same questions as your paper form. The board approves or denies, and a PDF decision letter is filed automatically. A director can't rule on their own home.</dd></div>
+          <div><dt>Records vault <span class="new">New</span></dt><dd>Folders for meetings and notices, budgets, vendor contracts and architectural files, organized by year. Import your existing files and old email history in bulk.</dd></div>
           <div><dt>Dues and delinquencies</dt><dd>See who is behind and by how long, straight from the bank's report, and record every reminder, payment plan and attorney referral.</dd></div>
           <div><dt>Insurance</dt><dd>HOA policies with renewal reminders at 90, 60 and 30 days, every owner's policy on file, and vendor certificates that warn before they lapse.</dd></div>
           <div><dt>Meetings and notices</dt><dd>Agendas, reminders before the notice deadline, and proof of when each home was notified by email or letter.</dd></div>
           <div><dt>Projects and quotes</dt><dd>Collect quotes, compare them side by side, choose one and track the work to the final cost.</dd></div>
+          <div><dt>Archive, never lose <span class="new">New</span></dt><dd>Board admins archive threads and files instead of deleting them. They are hidden, kept and logged, and can be restored.</dd></div>
           <div><dt>Full export</dt><dd>Download every record and every file as one zip, whenever the board wants it.</dd></div>
         </dl>
       </div>
@@ -277,6 +286,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
         <div><h3>Owners and tenants</h3><p class="who">Every home in the community</p></div>
         <dl class="feats">
           <div><dt>Pay dues</dt><dd>One button that opens the HOA's own bank payment page.</dd></div>
+          <div><dt>Architectural applications <span class="new">New</span></dt><dd>Apply for a fence, paint color or roof from a phone and follow the status until the decision letter arrives.</dd></div>
           <div><dt>Notices and documents</dt><dd>Meeting notices, governing documents, rules and forms in one place on their phone.</dd></div>
           <div><dt>Parking passes</dt><dd>Request a guest or resident pass. Security can check any plate from a private link.</dd></div>
           <div><dt>Home insurance</dt><dd>Owners upload their declarations page and get a reminder before it ends. Only the board sees it.</dd></div>
@@ -287,6 +297,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
         <dl class="feats">
           <div><dt>Send for approval</dt><dd>Vendor invoices and other payments, like owner refunds, go to the board with the backup attached.</dd></div>
           <div><dt>Ready for the books</dt><dd>The bookkeeper downloads approved and paid items as a spreadsheet and marks each one entered.</dd></div>
+          <div><dt>Action list <span class="new">New</span></dt><dd>A to-do list made for management: what the board needs, by when, with a notification for each item.</dd></div>
           <div><dt>Delinquency report</dt><dd>Upload the bank's aging report each month and the board is told right away.</dd></div>
           <div><dt>Only what's shared</dt><dd>Managers see the threads the board shares with them, and nothing marked board-only.</dd></div>
         </dl>
@@ -317,14 +328,66 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
   </div>
 </section>
 
+<section id="compare">
+  <div class="wrap">
+    <h2>How HOA Hub compares to the popular options</h2>
+    <p class="intro">Most HOA software is rented. You pay every month, and the vendor or the management company runs the system. HOA Hub is the opposite: the HOA buys it once, owns it and keeps every record.</p>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr>
+          <th scope="col"></th>
+          <th scope="col" class="us">HOA Hub<small>Owned by your HOA</small></th>
+          <th scope="col">PayHOA, Easy HOA<small>Rented, self-managed HOAs</small></th>
+          <th scope="col">Enumerate, Vantaca, AppFolio<small>Rented, built for management companies</small></th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">How you pay</th><td class="us">$4,999 once. Optional $499 a year for updates.</td><td>Monthly subscription that rises with your home count</td><td>Contract through the management company or software vendor, with setup and ongoing fees</td></tr>
+          <tr><th scope="row">Who controls it</th><td class="us yes">The HOA. Managers are guests the board can switch off.</td><td>The HOA, for as long as it keeps paying</td><td>Generally the management company or vendor</td></tr>
+          <tr><th scope="row">Board approval before invoices are paid</th><td class="us yes">Required by your own rule, such as two directors over $1,000</td><td>Varies by plan</td><td>Set up by the manager, not by the board</td></tr>
+          <tr><th scope="row">Topic threads with a chosen audience</th><td class="us yes">Board only, board and manager, board and attorney, or all, with recorded decisions</td><td class="no">Message boards and forums, no per-topic audience with decisions</td><td class="no">Resident communications, not board-private topic threads</td></tr>
+          <tr><th scope="row">Architectural requests with decision letters</th><td class="us yes">Built in, with conflict-of-interest blocking and PDF letters</td><td>Requests and violations tools</td><td>Varies by product</td></tr>
+          <tr><th scope="row">Takes the HOA with it when you leave</th><td class="us yes">Full zip export any time, and nothing to cancel</td><td>Export available while subscribed</td><td>Depends on the management contract</td></tr>
+          <tr><th scope="row">Custom features for your HOA</th><td class="us yes">Yes. I build custom HOA apps.</td><td class="no">Standard product</td><td class="no">Standard product</td></tr>
+          <tr><th scope="row">Online payments and full accounting</th><td class="us no">No. Keep your bank and accountant. Owners pay the way they do now.</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cost" role="group" aria-label="Five-year cost for a 186-home HOA">
+      <div><div class="n">$10,140+</div><p class="l">Five years of PayHOA for 151 to 200 homes at its yearly-billed list price of $169 a month</p></div>
+      <div class="hl"><div class="n">$7,494</div><p class="l">Five years of HOA Hub with the optional yearly updates plan: $4,999 plus 5 × $499</p></div>
+      <div><div class="n">$4,999</div><p class="l">HOA Hub with no updates plan. It keeps working exactly as bought, and the price never repeats.</p></div>
+    </div>
+    <p class="fair">Be fair to the others: PayHOA, Easy HOA, Enumerate, Vantaca and AppFolio run online payments and full accounting, and HOA Hub does not. Many boards keep their bank or accountant for the books and use HOA Hub to own the records, approvals and communication. Prices are public list prices checked in December 2026 and change; the other products' pricing varies by contract.</p>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="wrap custom">
+    <div class="lead">
+      <h2>Need something different? I build custom HOA apps.</h2>
+      <p>HOA Hub covers what most boards need. If yours needs more, I build HOA apps around how your community actually works, instead of asking you to bend to a standard product.</p>
+      <p>I'm a sitting HOA board president, so I build for the problems boards really have.</p>
+      <p><a class="btn btn-ink" href="mailto:danmarteen@gmail.com?subject=Custom%20HOA%20app">Tell Dan what you need</a></p>
+    </div>
+    <ul>
+      <li><b>Your rules, built in</b><span>Approval limits, committees and review steps that match your governing documents.</span></li>
+      <li><b>For management companies too</b><span>One system that gives each of your associations its own owned copy and its own records.</span></li>
+      <li><b>Your forms and workflows</b><span>Your architectural form, violation process, parking system or vendor onboarding, turned into an app.</span></li>
+      <li><b>Bring your history</b><span>Existing files, minutes and email history imported and organized from day one.</span></li>
+      <li><b>A phone app for your community</b><span>Installable on phones today, with a store app available when you need one.</span></li>
+      <li><b>Quoted per project</b><span>Tell me what you need and I'll send a clear price before any work starts.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="buying">
   <div class="wrap">
     <h2>How buying works</h2>
     <p class="intro">Your board or accountant enters your HOA's information. Nobody outside the HOA needs to handle it.</p>
     <ol class="steps">
       <li><h3>Try the demo</h3><p>Click through it as a board member, an owner, the manager and the bookkeeper.</p></li>
-      <li><h3>Buy it once</h3><p>$2,999, and your HOA owns its copy of HOA Hub.</p></li>
-      <li><h3>Set it up</h3><p>Add your homes, then invite the board, owners, manager, bookkeeper and attorney by email.</p></li>
+      <li><h3>Buy it once</h3><p>$4,999, and your HOA owns its copy of HOA Hub.</p></li>
+      <li><h3>Set it up</h3><p>Add your homes, bring in your existing files, then invite the board, owners, manager, bookkeeper and attorney by email.</p></li>
       <li><h3>Keep it current</h3><p>Add the yearly updates plan if you want new features and help as they come.</p></li>
     </ol>
   </div>
@@ -336,14 +399,18 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     <p class="intro">No per-door fees and no monthly bill to keep your records.</p>
     <div class="price">
       <div class="main">
-        <div class="amt">$2,999<small>one time</small></div>
+        <div class="amt">$4,999<small>one time</small></div>
         <p>Everything on this page, for every home and every person your HOA invites.</p>
         <ul>
           <li>Invoice approvals with your board's own rule</li>
+          <li>Topic threads with their own audience, and a recorded decision</li>
+          <li>To-do alerts for the board and the manager</li>
+          <li>Architectural requests with PDF decision letters</li>
+          <li>Records vault by year, with bulk file import</li>
           <li>Dues and delinquency tracking from your bank's report</li>
           <li>HOA, owner and vendor insurance tracking</li>
           <li>Meetings, notices and proof of delivery</li>
-          <li>Records vault, parking passes, projects and quotes</li>
+          <li>Parking passes, projects and quotes</li>
           <li>Logins for owners, tenants, manager, bookkeeper and attorney</li>
           <li>Activity log and full export at any time</li>
         </ul>
@@ -355,6 +422,10 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
         <div class="amt2">$499<small> a year</small></div>
         <p>New features as they're released, fixes, and help when your board has a question.</p>
         <p>Skip it and HOA Hub keeps working exactly as it does the day you buy it.</p>
+        <hr>
+        <h3>Custom HOA app</h3>
+        <div class="amt2">Quoted<small> per project</small></div>
+        <p>Something your HOA or management company needs that HOA Hub doesn't do yet. <a href="#custom">See what I build</a>.</p>
       </div>
     </div>
   </div>
@@ -364,7 +435,10 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
   <div class="wrap"><div class="faq">
     <h2>Questions boards ask</h2>
     <details><summary>Do we have to fire our management company?</summary><p>No. Most boards keep their manager and invite them in. The difference is that the work happens in a system the HOA owns, and the board approves what gets paid.</p></details>
-    <details><summary>Is this a subscription?</summary><p>No. You pay $2,999 once and the HOA owns its copy. The $499 yearly updates plan is optional.</p></details>
+    <details><summary>We self-manage. Is HOA Hub for us too?</summary><p>Yes. A self-managed board skips the manager login and handles approvals, notices, records and owner requests itself. The demo has a self-managed setting so you can see it.</p></details>
+    <details><summary>Is this a subscription?</summary><p>No. You pay $4,999 once and the HOA owns its copy. The $499 yearly updates plan is optional.</p></details>
+    <details><summary>How is this different from PayHOA or Enumerate?</summary><p>Those are rented systems that also run payments and accounting. HOA Hub is owned by the HOA and focuses on records, board approvals and communication. It does not process payments or replace your accountant. See the comparison above.</p></details>
+    <details><summary>Can you build something custom for our HOA or our management company?</summary><p>Yes. I build custom HOA apps and quote each project before work starts. Email or call and tell me what you need.</p></details>
     <details><summary>Who enters our information?</summary><p>Your board or your accountant. You add your homes, then invite people by email. Owners set their own passwords.</p></details>
     <details><summary>Does it take dues payments?</summary><p>Owners keep paying the way they do now. HOA Hub puts a Pay dues button on every owner's home screen that opens your bank's payment page, and the bookkeeper uploads the monthly delinquency report so the board can see who is behind.</p></details>
     <details><summary>Will older owners be able to use it?</summary><p>It works in any phone or computer browser, with large text and plain wording. Owners who prefer paper can keep getting notices by mail, and the board sees who needs a letter.</p></details>
@@ -375,9 +449,9 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
 <section class="final" id="contact">
   <div class="wrap">
     <h2>See it with your own HOA in mind</h2>
-    <p>Click through the demo, then call or email. HOA Hub was built by Dan Marteen, a sitting HOA board president who wanted his own board to have this.</p>
+    <p>Click through the demo, then call or email. HOA Hub was built by Dan Marteen, a sitting HOA board president who wanted his own board to have this. Need a custom HOA app? Start the conversation here too.</p>
     <div class="cta-row">
-      <a class="btn btn-ink" href="/demo/">Try the click-through demo</a>
+      <a class="btn btn-ink" href="/features/">Open the interactive demo</a>
       <a class="btn btn-line" href="mailto:danmarteen@gmail.com?subject=HOA%20Hub%20for%20our%20HOA">Email Dan</a>
     </div>
     <div class="contact">
@@ -387,8 +461,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
   </div>
 </section>
 </main>
-<footer><div class="wrap">HOA Hub. Built for HOA boards on Florida's Treasure Coast and beyond.</div></footer>
-
+<footer><div class="wrap">HOA Hub and custom HOA apps. Built for HOA boards on Florida's Treasure Coast and beyond.</div></footer>
 <script>
 (function(){
   var g=document.getElementById('lots');if(!g)return;
