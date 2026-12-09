@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HOA Hub demo: click through it as a board member, owner, manager or bookkeeper</title>
-<meta name="description" content="Try HOA Hub with sample data. Approve an invoice, see who is behind on dues, send a meeting notice, and turn off management access.">
-<meta property="og:title" content="Try the HOA Hub demo">
-<meta property="og:description" content="Click through HOA Hub as a board member, an owner, the manager and the bookkeeper. Sample data, nothing is saved.">
-<meta property="og:url" content="https://connect2localbusinesses.com/demo/">
+<title>Our HOA Office demo: click through it as a board member, owner, manager or bookkeeper</title>
+<meta name="description" content="Try Our HOA Office with sample data. Approve an invoice, see who is behind on dues, send a meeting notice, and turn off management access.">
+<meta property="og:title" content="Try the Our HOA Office demo">
+<meta property="og:description" content="Click through Our HOA Office as a board member, an owner, the manager and the bookkeeper. Sample data, nothing is saved.">
+<meta property="og:url" content="https://ourhoaoffice.com/demo/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,7 +112,7 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"/><path d="M8 16.5 17 9l9 7.5V25a1 1 0 0 1-1 1h-5v-6h-6v6H9a1 1 0 0 1-1-1z" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linejoin="round"/></svg>HOA Hub</a>
+  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"/><path d="M8 16.5 17 9l9 7.5V25a1 1 0 0 1-1 1h-5v-6h-6v6H9a1 1 0 0 1-1-1z" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linejoin="round"/></svg>Our HOA Office</a>
   <span class="sample">Sample data for a made-up community. Nothing you click is saved.</span>
   <a class="cta" href="/#contact">Talk to Dan</a>
 </header>
@@ -120,17 +120,17 @@ button{font:inherit;color:inherit}
 <main class="stage">
   <div class="guide">
     <h1>Run Palm Cove HOA for a few minutes</h1>
-    <p class="lede">Pick who you are, then work down the list. The phone shows exactly what that person sees in HOA Hub.</p>
+    <p class="lede">Pick who you are, then work down the list. The phone shows exactly what that person sees in Our HOA Office.</p>
     <div class="rolepick" role="group" aria-label="Who are you?" id="rolepick"></div>
     <ol class="tasks" id="tasks"></ol>
     <div class="next" id="next" aria-live="polite"></div>
     <div class="foot">
       <button class="linkbtn" type="button" id="reset">Start over</button>
-      <a href="/">Back to HOA Hub</a>
+      <a href="/">Back to Our HOA Office</a>
       <a href="/#price">See the price</a>
     </div>
   </div>
-  <div class="phone" aria-label="HOA Hub on a phone">
+  <div class="phone" aria-label="Our HOA Office on a phone">
     <div class="app" id="app"></div>
   </div>
 </main>
@@ -187,7 +187,7 @@ function renderGuide(){
     var order=['board','owner','manager','bookkeeper'],i=order.indexOf(S.role),nr=order[(i+1)%4];
     var left=order.filter(function(r){return !TASKS[r].every(function(t){return S.done[t.id]})});
     if(left.length){nr=left.indexOf(nr)>-1?nr:left[0];nx.innerHTML='<p><b>That’s everything for the '+ROLES[S.role].name.toLowerCase()+'.</b> See the same HOA as the '+ROLES[nr].name.toLowerCase()+'.</p><button type="button" data-role="'+nr+'">Switch to '+ROLES[nr].name+'</button>';}
-    else nx.innerHTML='<p><b>You’ve run every part of Palm Cove HOA.</b> HOA Hub is $2,999 once, and your HOA owns it.</p><button type="button" onclick="location.href=\'/#contact\'">Talk to Dan about your HOA</button>';
+    else nx.innerHTML='<p><b>You’ve run every part of Palm Cove HOA.</b> Our HOA Office is $4,999 once, and your HOA owns it.</p><button type="button" onclick="location.href=\'/#contact\'">Talk to Dan about your HOA</button>';
     nx.classList.add('show');
   } else nx.classList.remove('show');
 }
@@ -227,7 +227,7 @@ var SCREENS={
       if(S.report)o+=alertRow('bad','Dues','New report from the bookkeeper: 5 homes behind','dues');
     }
     if(r==='manager'){o+='<div class="lbl">Needs attention</div>';
-      if(!S.mgmt)o+='<div class="note">The board turned off management access. In HOA Hub, Morgan would now see a sign-in error. Turn access back on as the board to continue.</div>';
+      if(!S.mgmt)o+='<div class="note">The board turned off management access. In Our HOA Office, Morgan would now see a sign-in error. Turn access back on as the board to continue.</div>';
       o+=alertRow('info','Pay',S.inv.i1.status==='approved'?'Coastal Lawn Care $2,450 approved and ready to pay':'1 approved item ready to pay','invoices');
       o+=alertRow('info','Parking','1 guest pass request to review','threads');
     }
