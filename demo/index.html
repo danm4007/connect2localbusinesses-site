@@ -187,7 +187,7 @@ function renderGuide(){
     var order=['board','owner','manager','bookkeeper'],i=order.indexOf(S.role),nr=order[(i+1)%4];
     var left=order.filter(function(r){return !TASKS[r].every(function(t){return S.done[t.id]})});
     if(left.length){nr=left.indexOf(nr)>-1?nr:left[0];nx.innerHTML='<p><b>That’s everything for the '+ROLES[S.role].name.toLowerCase()+'.</b> See the same HOA as the '+ROLES[nr].name.toLowerCase()+'.</p><button type="button" data-role="'+nr+'">Switch to '+ROLES[nr].name+'</button>';}
-    else nx.innerHTML='<p><b>You’ve run every part of Palm Cove HOA.</b> Our HOA Office is $4,999 once, and your HOA owns it.</p><button type="button" onclick="location.href=\'/#contact\'">Talk to Dan about your HOA</button>';
+    else nx.innerHTML='<p><b>You’ve run every part of Palm Cove HOA.</b> Our HOA Office is $4,999 once, and your HOA owns every record.</p><button type="button" onclick="location.href=\'/#contact\'">Talk to Dan about your HOA</button>';
     nx.classList.add('show');
   } else nx.classList.remove('show');
 }
