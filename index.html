@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our HOA Office: keeps your board in control | HOA records, approvals and dues</title>
+<title>Our HOA Office: your community's HOA office, all in one place</title>
 <meta name="description" content="Our HOA Office gives your board its own system for invoices, dues, insurance, meetings, architectural requests, topic threads and records. Pay once for a permanent license, and your HOA owns all of its records. Custom HOA apps also available.">
-<meta property="og:title" content="Our HOA Office keeps your board in control">
+<meta property="og:title" content="Our HOA Office: your community's HOA office, all in one place">
 <meta property="og:description" content="One price, a permanent license, and your HOA owns its records. Invoice approvals, topic threads, architectural requests and records, with the board in control. Custom HOA apps available. Try the demo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ourhoaoffice.com/">
+<meta property="og:image" content="https://ourhoaoffice.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ourhoaoffice.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +40,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav .btn{min-height:40px;padding:9px 18px;font-size:14px}
 .nav nav a.btn-ink,.nav nav a.btn-ink:hover{color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;padding-top:36px;padding-bottom:72px}
-.hero h1{font-weight:900;font-size:clamp(42px,5.6vw,74px);line-height:.98;letter-spacing:-.035em;margin:0 0 26px;max-width:11ch}
+.hero h1{font-weight:900;font-size:clamp(40px,5vw,66px);line-height:1;letter-spacing:-.035em;margin:0 0 26px;max-width:13ch}
 .hero .lede{font-size:20px;line-height:1.55;color:var(--ink-2);max-width:34em;margin:0 0 32px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .hero .fine{margin:22px 0 0;font-size:15px;color:var(--ink-3)}
@@ -70,7 +74,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .note.n2::before{right:100%;top:20px;height:2px;width:22px}
 .note.n3{left:calc(12.54% - 20px);top:calc(78.12% + 14px)}
 .note.n3::before{left:18px;bottom:100%;height:14px;width:2px}
-.legend{display:flex;flex-wrap:wrap;gap:18px;margin:84px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--ink-2)}
+.fict{margin:84px 0 0;font-size:13.5px;color:var(--ink-3)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--ink-2)}
 .legend li{display:flex;align-items:center;gap:7px}
 .sw{width:11px;height:20px;border-radius:2px;border:1px solid #8DA59C;display:inline-block}
 .sw.on{background:var(--teal-l)}.sw.off{background:#fff}.sw.due{background:var(--gold);border-color:#8C5A12}
@@ -141,6 +146,7 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .price ul{margin:0 0 28px;padding:0;list-style:none}
 .price li{padding:9px 0 9px 30px;position:relative;border-top:1px solid var(--line-2)}
 .price li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
+.host{border-top:1px solid var(--line-2);padding:16px 0 4px;margin:-12px 0 24px}.host b{font-size:17px}.host p{margin:6px 0 0!important;font-size:16px!important}
 .price .side{padding:40px;background:var(--vellum);border-left:2px solid var(--ink)}
 .price .side h3{font-size:22px;margin:0 0 4px}
 .price .side .amt2{font-weight:900;font-size:40px;letter-spacing:-.03em;margin:8px 0 12px;font-feature-settings:"tnum" 1}
@@ -163,6 +169,7 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .final .btn-line:hover{background:#1E2D50}
 .contact{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:36px;font-size:17px}
 .contact a{color:#fff;font-weight:600}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px}.flinks a{color:#fff;font-weight:600}
 footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;border-top:1px solid #2B3958}
 @media (max-width:960px){
   .hero,.switch,.price,.custom{grid-template-columns:1fr}
@@ -171,13 +178,15 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
   .role{grid-template-columns:1fr;gap:14px}
   .steps{grid-template-columns:1fr 1fr}
   .price .side{border-left:0;border-top:2px solid var(--ink)}
-  .nav nav a:not(.btn){display:none}
+  .nav nav a:not(.btn):not(.keep){display:none}
+  .nav{gap:14px}.nav nav{gap:14px}
   .cost{grid-template-columns:1fr}
   .cost>div{border-left:0;border-top:1px solid var(--line)}
   .cost>div:first-child{border-top:0}
 }
 @media (max-width:640px){
   body{font-size:16px}
+  .nav .brand{font-size:0;gap:0}.nav .btn{padding:9px 14px}
   .wrap{padding:0 20px}
   section{padding:64px 0}
   .compare{grid-template-columns:1fr}
@@ -203,29 +212,30 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     <a href="#custom">Custom apps</a>
     <a href="#price">Price</a>
     <a href="#faq">Questions</a>
-    <a href="https://app.ourhoaoffice.com/login">Sign in</a>
-    <a class="btn btn-ink" href="/features/">Try the demo</a>
+    <a class="keep" href="https://app.ourhoaoffice.com/login">Member sign in</a>
+    <a class="btn btn-ink" href="/demo/">Try the demo</a>
   </nav>
 </header>
 
 <main id="main">
 <div class="wrap hero">
   <div>
-    <h1>Our HOA Office keeps your board in control.</h1>
-    <p class="lede">Your HOA's records belong to your HOA. Our HOA Office is the board's own system for invoices, dues, insurance, meetings, architectural requests, topic threads and records. Pay once for a permanent license, and every record stays your HOA's. Your management company works inside it as a guest, and the board can take that access away with one switch. Need something different? I also build custom HOA apps.</p>
+    <h1>Your community's HOA office, all in one place.</h1>
+    <p class="lede">Residents submit requests, managers coordinate the work, directors approve invoices, and bookkeepers see what's ready to enter. Your association owns the system and keeps its records when board members or managers change.</p>
     <div class="cta-row">
-      <a class="btn btn-ink" href="/features/">Open the interactive demo</a>
-      <a class="btn btn-line" href="#custom">Ask about a custom app</a>
+      <a class="btn btn-ink" href="/demo/">Try the demo</a>
+      <a class="btn btn-line" href="mailto:support@ourhoaoffice.com?subject=Board%20proposal%20for%20our%20HOA">Request a board proposal</a>
     </div>
-    <p class="fine"><strong>$4,999 one time.</strong> No monthly fee to keep using it. Works for self-managed HOAs and HOAs with a management company.</p>
+    <p class="fine"><strong>$4,999 one time per association.</strong> No monthly fee to keep using it. Works for self-managed HOAs and HOAs with a management company. <a href="/summary/">One-page summary for your board</a></p>
   </div>
   <figure class="map" style="margin:0">
     <div class="mapbox">
-    <svg class="plat" viewBox="0 0 640 352" role="img" aria-labelledby="platT platD"><title id="platT">Site plan of a 186-home community</title><desc id="platD">Each rectangle is a home. Shaded homes have an owner insurance policy on file; Unit 3 is past due on dues; the clubhouse hosts the next board meeting.</desc><rect class="road" x="10" y="12" width="620" height="18" rx="9"/><rect class="road" x="10" y="101" width="620" height="18" rx="9"/><rect class="road" x="10" y="190" width="620" height="18" rx="9"/><rect class="road" x="10" y="279" width="620" height="18" rx="9"/><rect class="road" x="10" y="12" width="18" height="285" rx="9"/><rect class="road" x="612" y="12" width="18" height="285" rx="9"/><rect class="road" x="311.0" y="288" width="18" height="64"/><rect class="amen" x="36.0" y="212" width="88.5" height="63" rx="4"/><text class="amen-t" x="80.25" y="249" text-anchor="middle">Clubhouse</text><rect class="amen" x="131.9" y="212" width="88.5" height="63" rx="4"/><rect class="pool" x="143.9" y="224" width="64.5" height="39" rx="8"/><ellipse class="pond" cx="559.75" cy="49.0" rx="42.25" ry="14.0"/><g class="lots" id="lots"></g><text class="entry" x="335.0" y="346">Main entrance</text></svg>
+    <svg class="plat" viewBox="0 0 640 352" role="img" aria-labelledby="platT platD"><title id="platT">Site plan of a fictional 186-home community with sample data</title><desc id="platD">Each rectangle is a home. Shaded homes have an owner insurance policy on file; Unit 3 is past due on dues; the clubhouse hosts the next board meeting.</desc><rect class="road" x="10" y="12" width="620" height="18" rx="9"/><rect class="road" x="10" y="101" width="620" height="18" rx="9"/><rect class="road" x="10" y="190" width="620" height="18" rx="9"/><rect class="road" x="10" y="279" width="620" height="18" rx="9"/><rect class="road" x="10" y="12" width="18" height="285" rx="9"/><rect class="road" x="612" y="12" width="18" height="285" rx="9"/><rect class="road" x="311.0" y="288" width="18" height="64"/><rect class="amen" x="36.0" y="212" width="88.5" height="63" rx="4"/><text class="amen-t" x="80.25" y="249" text-anchor="middle">Clubhouse</text><rect class="amen" x="131.9" y="212" width="88.5" height="63" rx="4"/><rect class="pool" x="143.9" y="224" width="64.5" height="39" rx="8"/><ellipse class="pond" cx="559.75" cy="49.0" rx="42.25" ry="14.0"/><g class="lots" id="lots"></g><text class="entry" x="335.0" y="346">Main entrance</text></svg>
     <div class="note n1" aria-hidden="true"><b>Unit 3</b>94 days behind. Board referred it to the attorney.</div>
     <div class="note n2" aria-hidden="true"><b>Unit 112</b>Home insurance on file through March.</div>
     <div class="note n3" aria-hidden="true"><b>Clubhouse, Thursday 6:30</b>Board meeting notice sent to all 186 homes.</div>
     </div>
+    <p class="fict"><b>Fictional community · sample data</b></p>
     <ul class="legend" aria-label="Map key">
       <li><span class="sw on"></span>Owner's policy on file (141 homes)</li>
       <li><span class="sw off"></span>No policy on file</li>
@@ -265,7 +275,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
   <div class="wrap">
     <h2>One place for everyone, each seeing only their part</h2>
     <p class="intro">Board members, owners, tenants, the manager, the bookkeeper and the attorney each sign in to the same Our HOA Office app. What they can see and do depends on who they are, and every change is logged with a name and a time.</p>
-    <p><a class="btn btn-ink" href="/features/">Explore the sample dashboard</a></p>
+    <p><a class="btn btn-ink" href="/demo/">Take the four-role tour</a> <a class="btn btn-line" href="/features/">Explore the sample dashboard</a></p>
     <div class="roles">
       <div class="role">
         <div><h3>The board</h3><p class="who">Presidents, treasurers, directors</p></div>
@@ -273,7 +283,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
           <div><dt>Invoice approvals</dt><dd>Set your own rule: two directors over $1,000, or named signers such as the President and the Treasurer. Nothing is marked approved until the right people sign off.</dd></div>
           <div><dt>Topic threads <span class="new">New</span></dt><dd>One thread per topic, like the roof, the pool or the audit. Choose who sees each one: board only, board and manager, board and attorney, or everyone. Record the decision right in the thread.</dd></div>
           <div><dt>Needs attention list <span class="new">New</span></dt><dd>The ten most important action items sit at the top of the board's and the manager's home screens, each with who does it and by when. Overdue items turn red, and people mark them done when finished.</dd></div>
-          <div><dt>Architectural requests <span class="new">New</span></dt><dd>Owners apply with the same questions as your paper form. Only the full board decides: at a board meeting, or by unanimous consent of every director in the app. A PDF decision letter is filed automatically.</dd></div>
+          <div><dt>Architectural requests <span class="new">New</span></dt><dd>Collect applications with the same questions as your paper form, prepare them for review, record the decision, and generate the owner's letter as a PDF.</dd></div>
           <div><dt>Records vault <span class="new">New</span></dt><dd>Folders for meetings and notices, budgets, vendor contracts and architectural files, organized by year. Import your existing files and old email history in bulk.</dd></div>
           <div><dt>Dues and delinquencies</dt><dd>See who is behind and by how long, straight from the bank's report, and record every reminder, payment plan and attorney referral.</dd></div>
           <div><dt>Insurance</dt><dd>HOA policies with renewal reminders at 90, 60 and 30 days, every owner's policy on file, and vendor certificates that warn before they lapse.</dd></div>
@@ -306,7 +316,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
       <div class="role">
         <div><h3>The attorney</h3><p class="who">Your association's counsel</p></div>
         <dl class="feats">
-          <div><dt>Privileged threads</dt><dd>Board and attorney conversations that management and owners never see.</dd></div>
+          <div><dt>Board and attorney threads</dt><dd>Conversations limited to board and attorney access. Management and owners never see them.</dd></div>
           <div><dt>Collections referrals</dt><dd>When the board refers a past-due account, the attorney is notified with the full history.</dd></div>
         </dl>
       </div>
@@ -351,23 +361,23 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
         <thead><tr>
           <th scope="col"></th>
           <th scope="col" class="us">Our HOA Office<small>Your records, one price</small></th>
-          <th scope="col">PayHOA, Easy HOA<small>Rented, self-managed HOAs</small></th>
-          <th scope="col">Enumerate, Vantaca, AppFolio<small>Rented, built for management companies</small></th>
+          <th scope="col">PayHOA, Easy HOA<small>Rented, self-managed HOAs. Details vary by product.</small></th>
+          <th scope="col">Enumerate, Vantaca, AppFolio<small>Rented, built for management companies. Details vary by product.</small></th>
         </tr></thead>
         <tbody>
           <tr><th scope="row">How you pay</th><td class="us">$4,999 once. Optional $499 a year for updates.</td><td>Monthly subscription that rises with your home count</td><td>Contract through the management company or software vendor, with setup and ongoing fees</td></tr>
           <tr><th scope="row">Who controls it</th><td class="us yes">The HOA. Managers are guests the board can switch off.</td><td>The HOA, for as long as it keeps paying</td><td>Generally the management company or vendor</td></tr>
           <tr><th scope="row">Board approval before invoices are paid</th><td class="us yes">Required by your own rule, such as two directors over $1,000 or the President and Treasurer</td><td>Varies by plan</td><td>Set up by the manager, not by the board</td></tr>
           <tr><th scope="row">Topic threads with a chosen audience</th><td class="us yes">Board only, board and manager, board and attorney, or all, with recorded decisions</td><td class="no">Message boards and forums, no per-topic audience with decisions</td><td class="no">Resident communications, not board-private topic threads</td></tr>
-          <tr><th scope="row">Architectural requests with decision letters</th><td class="us yes">Built in: full-board decisions by meeting vote or unanimous consent, with PDF letters</td><td>Requests and violations tools</td><td>Varies by product</td></tr>
-          <tr><th scope="row">Takes the HOA with it when you leave</th><td class="us yes">Full zip export any time, and nothing to cancel</td><td>Export available while subscribed</td><td>Depends on the management contract</td></tr>
+          <tr><th scope="row">Architectural requests with decision letters</th><td class="us yes">Built in: collect and prepare applications, record the board's decision, and generate PDF letters</td><td>Requests and violations tools</td><td>Varies by product</td></tr>
+          <tr><th scope="row">What happens to your records when you switch?</th><td class="us yes">The HOA keeps them. Full zip export any time, and nothing to cancel</td><td>Export available while subscribed</td><td>Depends on the management contract</td></tr>
           <tr><th scope="row">Custom features for your HOA</th><td class="us yes">Yes. I build custom HOA apps.</td><td class="no">Standard product</td><td class="no">Standard product</td></tr>
           <tr><th scope="row">Online payments and full accounting</th><td class="us no">No. Keep your bank and accountant. Owners pay the way they do now.</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
         </tbody>
       </table>
     </div>
     <div class="cost" role="group" aria-label="Five-year cost for a 186-home HOA">
-      <div><div class="n">$10,140+</div><p class="l">Five years of PayHOA for 151 to 200 homes at its yearly-billed list price of $169 a month</p></div>
+      <div><div class="n">$10,140+</div><p class="l">Five years of PayHOA for 151 to 200 homes at its yearly-billed list price of $169 a month (<a href="https://www.payhoa.com/pricing" rel="noopener">source</a>)</p></div>
       <div class="hl"><div class="n">$7,494</div><p class="l">Five years of Our HOA Office with the optional yearly updates plan: $4,999 plus 5 × $499</p></div>
       <div><div class="n">$4,999</div><p class="l">Our HOA Office with no updates plan. It keeps working exactly as bought, and the price never repeats.</p></div>
     </div>
@@ -381,7 +391,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
       <h2>Need something different? I build custom HOA apps.</h2>
       <p>Our HOA Office covers what most boards need. If yours needs more, I build HOA apps around how your community actually works, instead of asking you to bend to a standard product.</p>
       <p>I'm a sitting HOA board president, so I build for the problems boards really have.</p>
-      <p><a class="btn btn-ink" href="mailto:danmarteen@gmail.com?subject=Custom%20HOA%20app">Tell Dan what you need</a></p>
+      <p><a class="btn btn-ink" href="mailto:support@ourhoaoffice.com?subject=Custom%20HOA%20app">Tell Dan what you need</a></p>
     </div>
     <ul>
       <li><b>Your rules, built in</b><span>Approval limits, committees and review steps that match your governing documents.</span></li>
@@ -399,7 +409,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     <h2>How buying works</h2>
     <p class="intro">Your board or accountant enters your HOA's information. Nobody outside the HOA needs to handle it.</p>
     <ol class="steps">
-      <li><h3>Try the demo</h3><p>Click through it as a board member, an owner, the manager and the bookkeeper.</p></li>
+      <li><h3>Try the demo</h3><p><a href="/demo/">Click through it</a> as a board member, an owner, the manager and the bookkeeper.</p></li>
       <li><h3>Buy it once</h3><p>$4,999 for a permanent license for your association. Your HOA owns every record in it.</p></li>
       <li><h3>Set it up</h3><p>Add your homes, bring in your existing files, then invite the board, owners, manager, bookkeeper and attorney by email.</p></li>
       <li><h3>Keep it current</h3><p>Add the yearly updates plan if you want new features and help as they come.</p></li>
@@ -414,7 +424,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     <div class="price">
       <div class="main">
         <div class="amt">$4,999<small>one time</small></div>
-        <p>Everything on this page, for every home and every person your HOA invites.</p>
+        <p>All standard features listed below, for every home and every person your HOA invites. Custom work is quoted separately.</p>
         <ul>
           <li>Invoice approvals with your board's own rule, including named signers</li>
           <li>Topic threads with their own audience, and a recorded decision</li>
@@ -428,13 +438,14 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
           <li>Logins for owners, tenants, manager, bookkeeper and attorney</li>
           <li>Activity log and full export at any time</li>
         </ul>
-        <a class="btn btn-ink" href="#contact">Talk to Dan about your HOA</a>
+        <div class="host"><b>Where it runs</b><p>Our HOA Office is installed on your HOA's own web hosting account. Hosting, file storage, backups and email delivery are billed by your hosting company and stay in the HOA's name. Your plan needs to run Node.js and MySQL; Dan checks your current hosting and installs it.</p><p>Skip the yearly plan and it keeps running on your hosting exactly as installed.</p></div>
+        <div class="cta-row"><a class="btn btn-ink" href="mailto:support@ourhoaoffice.com?subject=Board%20proposal%20for%20our%20HOA">Request a board proposal</a><a class="btn btn-line" href="/summary/">One-page summary</a></div>
       </div>
       <div class="side">
         <h3>Updates and support</h3>
         <p>Optional</p>
         <div class="amt2">$499<small> a year</small></div>
-        <p>New features as they're released, fixes, and help when your board has a question.</p>
+        <p>New features as they're released, fixes, and help when your board has a question at support@ourhoaoffice.com.</p>
         <p>Skip it and Our HOA Office keeps working exactly as it does the day you buy it.</p>
         <hr>
         <h3>Custom HOA app</h3>
@@ -467,17 +478,17 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     <h2>See it with your own HOA in mind</h2>
     <p>Click through the demo, then call or email. Our HOA Office was built by Dan Marteen, a sitting HOA board president who wanted his own board to have this. Need a custom HOA app? Start the conversation here too.</p>
     <div class="cta-row">
-      <a class="btn btn-ink" href="/features/">Open the interactive demo</a>
-      <a class="btn btn-line" href="mailto:danmarteen@gmail.com?subject=Our%20HOA%20Office%20for%20our%20HOA">Email Dan</a>
+      <a class="btn btn-ink" href="/demo/">Try the demo</a>
+      <a class="btn btn-line" href="mailto:support@ourhoaoffice.com?subject=Board%20proposal%20for%20our%20HOA">Request a board proposal</a>
     </div>
     <div class="contact">
       <span>Call or text <a href="tel:+16318809447">631-880-9447</a></span>
-      <span>Email <a href="mailto:danmarteen@gmail.com">danmarteen@gmail.com</a></span>
+      <span>Email <a href="mailto:support@ourhoaoffice.com">support@ourhoaoffice.com</a></span>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap">Our HOA Office keeps your board in control. Custom HOA apps too. Built for HOA boards on Florida's Treasure Coast and beyond.<br>© 2026 Dan Marteen. Our HOA Office is licensed, not sold. All rights reserved.</div></footer>
+<footer><div class="wrap"><p class="flinks"><a href="https://app.ourhoaoffice.com/login">Member sign in</a><a href="mailto:support@ourhoaoffice.com?subject=I%20didn%27t%20receive%20my%20invitation">Didn't receive your invitation?</a><a href="/privacy/">Privacy</a><a href="mailto:support@ourhoaoffice.com">support@ourhoaoffice.com</a></p>Our HOA Office: your community's HOA office, all in one place. Built for HOA boards on Florida's Treasure Coast and beyond.<br>© 2026 Dan Marteen. Our HOA Office is licensed, not sold. All rights reserved.</div></footer>
 <script>
 (function(){
   var g=document.getElementById('lots');if(!g)return;
