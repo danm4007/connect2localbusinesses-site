@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our HOA Office Features Demo | Palm Cove HOA</title>
-<meta name="description" content="Try a sample HOA dashboard. Work the Needs attention list, approve an invoice as the President and Treasurer, follow a repair from resident request to paid invoice, approve an architectural request, post to a topic thread and file records.">
+<title>HOA Management Dashboard Demo | Our HOA Office</title>
+<meta name="description" content="Try a sample HOA dashboard: work the Needs attention list, approve an invoice as the President and Treasurer, follow a repair from resident report to paid invoice, update the calendar and community website, and file records.">
+<meta property="og:title" content="HOA management dashboard demo"><meta property="og:image" content="https://ourhoaoffice.com/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg"><link rel="canonical" href="https://ourhoaoffice.com/features/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#14213d;font:16px/1.55 'Public Sans',system-ui,sans-serif}header{background:#14213d;color:white;padding:16px max(4vw,18px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:21px;font-weight:850;display:flex;align-items:center;gap:10px}header a{color:white;text-decoration:none}header nav{display:flex;gap:18px;font-size:14px}a{color:#11625b}a:hover{text-decoration:underline}button,select{font:inherit;color:inherit}button,select,a{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d18622;outline-offset:3px}
@@ -11,11 +12,11 @@ main{max-width:1180px;margin:auto;padding:32px 20px 60px}.mast{display:flex;alig
 .att{border:2px solid #14213d;margin-bottom:16px}.att .count{display:inline-block;background:#14213d;color:white;border-radius:999px;font-size:14px;padding:1px 10px;margin-left:6px;vertical-align:middle;letter-spacing:0}.att .list li{align-items:center}.att .list li>span:nth-child(2){flex:1;min-width:0}.tag{flex:none;min-width:74px;text-align:center;border-radius:999px;font-size:12px;font-weight:800;padding:3px 10px}.tag.bad{background:#fbe4e1;color:#a3271b}.tag.warn{background:#fff3d6;color:#7a4a0b}.tag.info{background:#e3eaf5;color:#24407a}.tag.ok{background:#e0f4ee;color:#15584d}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}.att .empty{padding:14px 0 0;color:#16594e;font-weight:700}
 @media(max-width:760px){main{padding:18px 14px}.shell{display:block}.side{display:flex;overflow-x:auto;margin-bottom:14px}.side button{width:auto;white-space:nowrap}.mast{gap:12px}.controls{gap:8px}header nav{gap:12px}.att .list li{flex-wrap:wrap}.btns{margin-left:0}}
 </style></head><body>
-<header><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt=""> Our HOA Office</a><nav aria-label="Site"><a href="/demo/">Guided tour</a><a href="/#compare">Compare</a><a href="/#custom">Custom apps</a><a href="/#price">Pricing</a><a href="/#contact">Talk to Dan</a></nav></header>
+<header><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt=""> Our HOA Office</a><nav aria-label="Site"><a href="/demo/">Guided tour</a><a href="/#compare">Compare</a><a href="/#custom">Custom apps</a><a href="/#price">Pricing</a><a href="/contact/">Get a proposal</a></nav></header>
 <main><div class="mast"><div><p class="kicker">Interactive demo</p><h1>Palm Cove HOA</h1><p class="sub">A sample community of 186 homes</p></div>
 <div class="controls"><label>Management model<select id="model"><option>Board &amp; manager</option><option>Self-managed</option></select></label><label>View as<select id="role"><option>Board</option><option>Manager</option><option>Bookkeeper</option><option>Resident</option></select></label><button class="quiet" id="reset">Reset demo</button></div></div>
 <div class="shell"><nav class="side" id="sections" aria-label="Community workspace"></nav><div><section id="workspace" aria-label="Workspace"></section><p id="message" role="status"></p></div></div>
-<div class="cta"><span><b>Want it built around your HOA?</b> I also build custom HOA apps.</span><a href="/#custom">See custom apps</a></div>
+<div class="cta"><span><b>Want this for your HOA?</b> $4,999 once, and your HOA owns every record.</span><a href="/contact/">Get a board proposal</a></div>
 <footer>Fictional community and sample data. Changes last for this visit. <a href="/demo/">Explore the accounting and insurance tour</a>.</footer></main>
 <script>
 const stages=['Request','Topic','Quote','Assigned','Invoice','Paid','Resident updated'];
@@ -26,7 +27,8 @@ const records={
  Threads:['Roof replacement','Topic thread • Audience: Board + manager','Three directors and the manager are discussing phasing. Next: agree instructions for the contractor, then record the decision so it is easy to find later.','Record the decision','Decision recorded: two-phase replacement, first phase begins in spring. The thread shows who decided and when.'],
  'To-do':['Poolhouse backflow test','Action list • Property manager • Due December 30','Schedule the test before December 30 and keep the passing report. The manager and the board were both notified when this item was created.','Mark done','Done December 6. The board was notified and the report was filed in Records.'],
  Records:['December board minutes','Records vault • Meetings and notices • 2026 • December','Draft minutes are ready. The vault keeps folders by year, and you can import your existing files and older email history in bulk.','File the minutes','Filed under Meetings and notices, 2026, December. Search finds it across every folder and year.'],
- Calendar:['Sealcoating schedule','Heron Way • December 8','A contractor requested a one-day delay. Review the new date and notify the 22 affected homes.','Publish revised date','Scheduled for December 9. A revised notice is listed for 22 homes.'],
+ Calendar:['Sealcoating schedule','Heron Way • December 8','A contractor requested a one-day delay. Review the new date and notify the 22 affected homes. Board meetings scheduled in Meetings appear on this calendar automatically.','Publish revised date','Scheduled for December 9. It shows on the app calendar and the community website, and a revised notice is listed for 22 homes.'],
+ Website:['Community website','palmcove.ourhoaoffice.com • updates itself','The HOA’s public website pulls calendar items, meetings, projects (never costs) and public documents straight from the app. A webmaster can post news; only the board can take documents down.','Post a news update','Posted “Pool reopens Saturday” to the homepage. Nobody had to edit the website by hand.'],
  Vendors:['Coastal Gate Service','Insurance renewal','The gate contractor’s insurance certificate is due before its next service visit.','Request updated certificate','Certificate requested. Vendor follow-up is pending.'],
  Votes:['Pool pump replacement','Motion 26-08 • $2,480 • December 10 board meeting','The motion is on the meeting agenda. After the meeting, record how each director voted so it matches the minutes.','Record the meeting vote','Recorded: motion carried 3 to 0 at the December 10 meeting. Added to the draft minutes.'],
  Committees:['Architectural review','Patio screen • Lot 18','The application is complete and ready for committee review.','Schedule review','The application is on the December 8 committee docket.'],
@@ -48,7 +50,7 @@ const attn=[
  ['n10','Board','Confirm the pool resurfacing quote matches the contract','','info','To do','bm']
 ];
 const BOARD_ONLY=new Set(['Architectural','Votes']);// only directors act on these
-const newTabs=new Set(['Architectural','Threads','To-do','Records']);
+const newTabs=new Set(['Architectural','Threads','To-do','Records','Calendar','Website']);
 const audiences=['Board only','Board + manager','Board + attorney','Board + manager + attorney'];
 const $=id=>document.getElementById(id);
 let step=0, page='Overview', results=new Set(), aud=1, attnDone=new Set(), invP=false, invT=false;
@@ -145,4 +147,5 @@ $('model').onchange=()=>{
 };
 $('reset').onclick=()=>{step=0;aud=1;results.clear();attnDone.clear();invP=false;invT=false;$('model').selectedIndex=0;$('role').options[1].disabled=false;$('role').selectedIndex=0;openPage('Overview');$('message').textContent='Sample records restored.';};
 render();
-</script></body></html>
+</script><script src="/lead.js" defer></script>
+</body></html>

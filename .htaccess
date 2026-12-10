@@ -1,4 +1,7 @@
 RewriteEngine On
+# demo.ourhoaoffice.com goes to the guided tour
+RewriteCond %{HTTP_HOST} ^demo\.ourhoaoffice\.com$ [NC]
+RewriteRule ^ https://ourhoaoffice.com/demo/ [R=301,L]
 # One preferred address: https://ourhoaoffice.com
 RewriteCond %{HTTP_HOST} ^www\.ourhoaoffice\.com$ [NC]
 RewriteRule ^(.*)$ https://ourhoaoffice.com/$1 [R=301,L]

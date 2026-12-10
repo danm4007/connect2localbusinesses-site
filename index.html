@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our HOA Office: your community's HOA office, all in one place</title>
-<meta name="description" content="Our HOA Office gives your board its own system for invoices, dues, insurance, meetings, architectural requests, topic threads and records. Pay once for a permanent license, and your HOA owns all of its records. Custom HOA apps also available.">
+<title>HOA Management Software Florida Boards Own | Our HOA Office</title>
+<meta name="description" content="HOA management software your association owns: invoice approvals, dues, insurance, meetings, resident reports, a records vault and a community website. $4,999 one time, no monthly fee. Built in Florida by an HOA board president.">
 <meta property="og:title" content="Our HOA Office: your community's HOA office, all in one place">
 <meta property="og:description" content="One price, a permanent license, and your HOA owns its records. Invoice approvals, topic threads, architectural requests and records, with the board in control. Custom HOA apps available. Try the demo.">
 <meta property="og:type" content="website">
@@ -45,6 +45,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .hero .fine{margin:22px 0 0;font-size:15px;color:var(--ink-3)}
 .hero .fine strong{color:var(--ink)}
+.own{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--ink);background:rgba(0,0,0,.03);font-size:15px;line-height:1.5}
 .map{position:relative}
 .plat{display:block;width:100%;height:auto}
 .plat .road{fill:#E3E8E2}
@@ -153,6 +154,10 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .price .side .amt2 small{font-size:17px;font-weight:700;color:var(--ink-2);letter-spacing:0}
 .price .side p{color:var(--ink-2);margin:0 0 14px;font-size:16px}
 .price .side hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.bposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bpost{display:block;background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:22px;text-decoration:none;color:var(--ink)}
+.bpost:hover{box-shadow:5px 5px 0 var(--ink)}.bpost b{display:block;font-size:19px;line-height:1.25;margin-bottom:8px}.bpost span{color:var(--ink-2);font-size:15.5px}
+@media (max-width:960px){.bposts{grid-template-columns:1fr}}
 .faq{max-width:820px}
 .faq details{border-top:1px solid var(--line);padding:4px 0}
 .faq details:last-child{border-bottom:1px solid var(--line)}
@@ -167,6 +172,7 @@ h2{font-weight:900;font-size:clamp(32px,3.6vw,48px);line-height:1.04;letter-spac
 .final .btn-ink{background:#fff;color:var(--ink);border-color:#fff}
 .final .btn-line{color:#fff;border-color:#fff}
 .final .btn-line:hover{background:#1E2D50}
+.leadbox{max-width:860px;margin:0 0 8px}
 .contact{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:36px;font-size:17px}
 .contact a{color:#fff;font-weight:600}
 .flinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px}.flinks a{color:#fff;font-weight:600}
@@ -212,6 +218,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     <a href="#custom">Custom apps</a>
     <a href="#price">Price</a>
     <a href="#faq">Questions</a>
+    <a href="/blog/">Blog</a>
     <a class="keep" href="https://app.ourhoaoffice.com/login">Member sign in</a>
     <a class="btn btn-ink" href="/demo/">Try the demo</a>
   </nav>
@@ -224,9 +231,9 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     <p class="lede">Residents submit requests, managers coordinate the work, directors approve invoices, and bookkeepers see what's ready to enter. Your association owns the system and keeps its records when board members or managers change.</p>
     <div class="cta-row">
       <a class="btn btn-ink" href="/demo/">Try the demo</a>
-      <a class="btn btn-line" href="mailto:support@ourhoaoffice.com?subject=Board%20proposal%20for%20our%20HOA">Request a board proposal</a>
+      <a class="btn btn-line" href="/contact/">Request a board proposal</a>
     </div>
-    <p class="fine"><strong>$4,999 one time per association.</strong> No monthly fee to keep using it. Works for self-managed HOAs and HOAs with a management company. <a href="/summary/">One-page summary for your board</a></p>
+    <p class="fine"><strong>$4,999 one time per association.</strong> Your HOA owns its records and runs its own copy of Our HOA Office on its hosting account. Hosting and email are billed separately. Updates and support are optional at $499 per year. Works for self-managed HOAs and HOAs with a management company. <a href="/summary/">One-page summary for your board</a></p>
   </div>
   <figure class="map" style="margin:0">
     <div class="mapbox">
@@ -289,6 +296,8 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
           <div><dt>Insurance</dt><dd>HOA policies with renewal reminders at 90, 60 and 30 days, every owner's policy on file, and vendor certificates that warn before they lapse.</dd></div>
           <div><dt>Meetings and notices</dt><dd>Agendas, reminders before the notice deadline, and proof of when each home was notified by email or letter.</dd></div>
           <div><dt>Projects and quotes</dt><dd>Collect quotes, compare them side by side, choose one and track the work to the final cost.</dd></div>
+          <div><dt>Calendar <span class="new">New</span></dt><dd>Landscaping days, sealcoating, pool closures and events in one calendar. Board meetings appear on it automatically.</dd></div>
+          <div><dt>Community website <span class="new">New</span></dt><dd>Your HOA's public website updates itself from the app: calendar, meetings, projects (never costs), news and public documents. Owner-only records stay behind the sign-in.</dd></div>
           <div><dt>Archive, never lose <span class="new">New</span></dt><dd>Board admins archive threads and files instead of deleting them. They are hidden, kept and logged, and can be restored.</dd></div>
           <div><dt>Full export</dt><dd>Download every record and every file as one zip, whenever the board wants it.</dd></div>
         </dl>
@@ -299,7 +308,8 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
           <div><dt>Pay dues</dt><dd>One button that opens the HOA's own bank payment page.</dd></div>
           <div><dt>Architectural applications <span class="new">New</span></dt><dd>Apply for a fence, paint color or roof from a phone and follow the status until the decision letter arrives.</dd></div>
           <div><dt>Notices and documents</dt><dd>Meeting notices, governing documents, rules and forms in one place on their phone.</dd></div>
-          <div><dt>Parking passes</dt><dd>Request a guest or resident pass. Security can check any plate from a private link.</dd></div>
+          <div><dt>Report a problem <span class="new">New</span></dt><dd>Send a report with photos from a phone: a broken light, a flooding sprinkler, a rule problem. Only the manager and the board see it, never the neighbor it's about.</dd></div>
+          <div><dt>Parking passes</dt><dd>Request a guest pass. Security can check any plate from a private link.</dd></div>
           <div><dt>Home insurance</dt><dd>Owners upload their declarations page and get a reminder before it ends. Only the board sees it.</dd></div>
         </dl>
       </div>
@@ -311,6 +321,14 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
           <div><dt>Action list <span class="new">New</span></dt><dd>A to-do list made for management: what the board needs, by when, shown at the top of their home screen.</dd></div>
           <div><dt>Delinquency report</dt><dd>Upload the bank's aging report each month and the board is told right away.</dd></div>
           <div><dt>Only what's shared</dt><dd>Managers see the threads the board shares with them, and nothing marked board-only.</dd></div>
+          <div><dt>Resident reports <span class="new">New</span></dt><dd>Reply to residents' reports and update the status. The resident sees each update on their phone.</dd></div>
+        </dl>
+      </div>
+      <div class="role">
+        <div><h3>The webmaster</h3><p class="who">A volunteer or committee member</p></div>
+        <dl class="feats">
+          <div><dt>Calendar and news <span class="new">New</span></dt><dd>Add landscaping and project dates and post news. They appear in the app and on the community website.</dd></div>
+          <div><dt>Post, never delete <span class="new">New</span></dt><dd>Upload minutes, schedules and financials to public and owner folders. Taking a document down needs a board admin's approval.</dd></div>
         </dl>
       </div>
       <div class="role">
@@ -381,6 +399,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
       <div class="hl"><div class="n">$7,494</div><p class="l">Five years of Our HOA Office with the optional yearly updates plan: $4,999 plus 5 × $499</p></div>
       <div><div class="n">$4,999</div><p class="l">Our HOA Office with no updates plan. It keeps working exactly as bought, and the price never repeats.</p></div>
     </div>
+    <p class="own"><strong>$4,999 one time per association.</strong> Your HOA owns its records and runs its own copy of Our HOA Office on its hosting account. Hosting and email are billed separately. Updates and support are optional at $499 per year.</p>
     <p class="fair">Be fair to the others: PayHOA, Easy HOA, Enumerate, Vantaca and AppFolio run online payments and full accounting, and Our HOA Office does not. Many boards keep their bank or accountant for the books and use Our HOA Office to keep the records, approvals and communication in the board's hands. Prices are public list prices checked in December 2026 and change; the other products' pricing varies by contract.</p>
   </div>
 </section>
@@ -391,7 +410,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
       <h2>Need something different? I build custom HOA apps.</h2>
       <p>Our HOA Office covers what most boards need. If yours needs more, I build HOA apps around how your community actually works, instead of asking you to bend to a standard product.</p>
       <p>I'm a sitting HOA board president, so I build for the problems boards really have.</p>
-      <p><a class="btn btn-ink" href="mailto:support@ourhoaoffice.com?subject=Custom%20HOA%20app">Tell Dan what you need</a></p>
+      <p><a class="btn btn-ink" href="/contact/?want=custom">Tell Dan what you need</a></p>
     </div>
     <ul>
       <li><b>Your rules, built in</b><span>Approval limits, committees and review steps that match your governing documents.</span></li>
@@ -424,6 +443,7 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     <div class="price">
       <div class="main">
         <div class="amt">$4,999<small>one time</small></div>
+        <p class="own"><strong>$4,999 one time per association.</strong> Your HOA owns its records and runs its own copy of Our HOA Office on its hosting account. Hosting and email are billed separately. Updates and support are optional at $499 per year.</p>
         <p>All standard features listed below, for every home and every person your HOA invites. Custom work is quoted separately.</p>
         <ul>
           <li>Invoice approvals with your board's own rule, including named signers</li>
@@ -434,12 +454,14 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
           <li>Dues and delinquency tracking from your bank's report</li>
           <li>HOA, owner and vendor insurance tracking</li>
           <li>Meetings, notices and proof of delivery</li>
+          <li>Resident reports with photos</li>
+          <li>Calendar and a community website that updates itself</li>
           <li>Parking passes, projects and quotes</li>
-          <li>Logins for owners, tenants, manager, bookkeeper and attorney</li>
+          <li>Logins for owners, tenants, manager, bookkeeper, attorney and webmaster</li>
           <li>Activity log and full export at any time</li>
         </ul>
         <div class="host"><b>Where it runs</b><p>Our HOA Office is installed on your HOA's own web hosting account. Hosting, file storage, backups and email delivery are billed by your hosting company and stay in the HOA's name. Your plan needs to run Node.js and MySQL; Dan checks your current hosting and installs it.</p><p>Skip the yearly plan and it keeps running on your hosting exactly as installed.</p></div>
-        <div class="cta-row"><a class="btn btn-ink" href="mailto:support@ourhoaoffice.com?subject=Board%20proposal%20for%20our%20HOA">Request a board proposal</a><a class="btn btn-line" href="/summary/">One-page summary</a></div>
+        <div class="cta-row"><a class="btn btn-ink" href="/contact/">Request a board proposal</a><a class="btn btn-line" href="/summary/">One-page summary</a></div>
       </div>
       <div class="side">
         <h3>Updates and support</h3>
@@ -453,6 +475,15 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
         <p>Something your HOA or management company needs that Our HOA Office doesn't do yet. <a href="#custom">See what I build</a>.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <h2>Guides for HOA boards</h2>
+    <p class="intro">Plain-English answers to the questions Florida boards ask most.</p>
+    <div class="bposts"><a class="bpost" href="/blog/florida-hoa-website-requirement/"><b>Florida’s HOA website requirement: what associations with 100 or more parcels must post</b><span>Florida HOAs with 100 or more parcels must post key official records on a website or app with an owners-only section. Here is what to post, when, and how to keep it current.</span></a><a class="bpost" href="/blog/florida-hoa-board-meeting-notice-rules/"><b>Florida HOA board meeting notice rules: the 48-hour and 14-day deadlines</b><span>How much notice does a Florida HOA board meeting need? The 48-hour posting rule, the 7-day mailed alternative, 14-day notice for special assessments, and website posting.</span></a><a class="bpost" href="/blog/changing-hoa-management-company-florida-records/"><b>Changing HOA management companies in Florida: how to get your records back</b><span>Florida requires a community association manager to return an HOA’s official records within 20 business days after the contract ends. Here’s how to plan the switch so nothing gets lost.</span></a></div>
+    <p style="margin-top:22px"><a href="/blog/">All guides</a></p>
   </div>
 </section>
 
@@ -470,17 +501,15 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
     <details><summary>Does it take dues payments?</summary><p>Owners keep paying the way they do now. Our HOA Office puts a Pay dues button on every owner's home screen that opens your bank's payment page, and the bookkeeper uploads the monthly delinquency report so the board can see who is behind.</p></details>
     <details><summary>Will older owners be able to use it?</summary><p>It works in any phone or computer browser, with large text and plain wording. Owners who prefer paper can keep getting notices by mail, and the board sees who needs a letter.</p></details>
     <details><summary>Can we get our data out?</summary><p>Yes. A board admin can download every record and every uploaded file as one zip at any time.</p></details>
+    <details><summary>Can it be our HOA's website too?</summary><p>Yes. Each HOA gets a public community website that updates itself from the app: the calendar, board meetings, projects, news and public documents. Owner-only records stay behind the sign-in, and a volunteer webmaster can post without being able to delete anything.</p></details>
   </div></div>
 </section>
 
 <section class="final" id="contact">
   <div class="wrap">
-    <h2>See it with your own HOA in mind</h2>
-    <p>Click through the demo, then call or email. Our HOA Office was built by Dan Marteen, a sitting HOA board president who wanted his own board to have this. Need a custom HOA app? Start the conversation here too.</p>
-    <div class="cta-row">
-      <a class="btn btn-ink" href="/demo/">Try the demo</a>
-      <a class="btn btn-line" href="mailto:support@ourhoaoffice.com?subject=Board%20proposal%20for%20our%20HOA">Request a board proposal</a>
-    </div>
+    <h2>Get a proposal for your board</h2>
+    <p>Tell me about your HOA and I'll reply personally within one business day with a proposal you can bring to your next board meeting. Our HOA Office was built by Dan Marteen, a sitting HOA board president. Need a custom HOA app? Ask here too.</p>
+    <div class="leadbox"><div data-leadform data-theme="dark"></div></div>
     <div class="contact">
       <span>Call or text <a href="tel:+16318809447">631-880-9447</a></span>
       <span>Email <a href="mailto:support@ourhoaoffice.com">support@ourhoaoffice.com</a></span>
@@ -488,7 +517,9 @@ footer{background:var(--ink);color:#8E99B4;font-size:14px;padding:26px 0 40px;bo
   </div>
 </section>
 </main>
-<footer><div class="wrap"><p class="flinks"><a href="https://app.ourhoaoffice.com/login">Member sign in</a><a href="mailto:support@ourhoaoffice.com?subject=I%20didn%27t%20receive%20my%20invitation">Didn't receive your invitation?</a><a href="/privacy/">Privacy</a><a href="mailto:support@ourhoaoffice.com">support@ourhoaoffice.com</a></p>Our HOA Office: your community's HOA office, all in one place. Built for HOA boards on Florida's Treasure Coast and beyond.<br>© 2026 Dan Marteen. Our HOA Office is licensed, not sold. All rights reserved.</div></footer>
+<footer><div class="wrap"><p class="flinks"><a href="https://app.ourhoaoffice.com/login">Member sign in</a><a href="mailto:support@ourhoaoffice.com?subject=I%20didn%27t%20receive%20my%20invitation">Didn't receive your invitation?</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="mailto:support@ourhoaoffice.com">support@ourhoaoffice.com</a></p>Our HOA Office: your community's HOA office, all in one place. Built for HOA boards on Florida's Treasure Coast and beyond.<br>© 2026 Dan Marteen. Our HOA Office is licensed, not sold. All rights reserved.</div></footer>
+<script src="/lead.js" defer></script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Our HOA Office", "url": "https://ourhoaoffice.com/", "logo": "https://ourhoaoffice.com/favicon.svg", "email": "support@ourhoaoffice.com", "telephone": "+1-631-880-9447", "founder": {"@type": "Person", "name": "Dan Marteen"}, "areaServed": "US"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Our HOA Office", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, iOS, Android (installable web app)", "url": "https://ourhoaoffice.com/", "description": "HOA management software the association owns: invoice approvals, dues tracking, insurance, meetings and notices, resident reports, records vault, calendar and a community website.", "offers": {"@type": "Offer", "price": "4999", "priceCurrency": "USD", "description": "One-time permanent license per association"}, "publisher": {"@type": "Person", "name": "Dan Marteen"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do we have to fire our management company?", "acceptedAnswer": {"@type": "Answer", "text": "No. Most boards keep their manager and invite them in. The difference is that the work happens in a system the board controls, the records belong to the HOA, and the board approves what gets paid."}}, {"@type": "Question", "name": "We have a property manager. Do they get their own login?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The board invites the manager as a guest. They send invoices for approval, work from their own action list and see only the threads the board shares with them. If the relationship ends, the board removes their access and every record stays with the HOA."}}, {"@type": "Question", "name": "Won't this just be more email?", "acceptedAnswer": {"@type": "Answer", "text": "It replaces email for the work that matters. Each topic has one thread, each task has an owner and a due date, and the most important items are on the home screen. You get a notification when something needs you, and the history stays in one searchable place."}}, {"@type": "Question", "name": "We self-manage. Is Our HOA Office for us too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A self-managed board skips the manager login and handles approvals, notices, records and owner requests itself. The demo has a self-managed setting so you can see it."}}, {"@type": "Question", "name": "Is this a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. You pay $4,999 once for a permanent license for your association, and the HOA owns all of its records. The $499 yearly updates plan is optional. Our HOA Office is licensed, not sold: the software itself stays with its creator, and it can't be copied or resold."}}, {"@type": "Question", "name": "How is this different from PayHOA or Enumerate?", "acceptedAnswer": {"@type": "Answer", "text": "Those are rented systems that also run payments and accounting. Our HOA Office is paid for once, keeps the records in the HOA's hands, and focuses on records, board approvals and communication. It does not process payments or replace your accountant. See the comparison above."}}, {"@type": "Question", "name": "Can you build something custom for our HOA or our management company?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I build custom HOA apps and quote each project before work starts. Email or call and tell me what you need."}}, {"@type": "Question", "name": "Who enters our information?", "acceptedAnswer": {"@type": "Answer", "text": "Your board or your accountant. You add your homes, then invite people by email. Owners set their own passwords."}}, {"@type": "Question", "name": "Does it take dues payments?", "acceptedAnswer": {"@type": "Answer", "text": "Owners keep paying the way they do now. Our HOA Office puts a Pay dues button on every owner's home screen that opens your bank's payment page, and the bookkeeper uploads the monthly delinquency report so the board can see who is behind."}}, {"@type": "Question", "name": "Will older owners be able to use it?", "acceptedAnswer": {"@type": "Answer", "text": "It works in any phone or computer browser, with large text and plain wording. Owners who prefer paper can keep getting notices by mail, and the board sees who needs a letter."}}, {"@type": "Question", "name": "Can we get our data out?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A board admin can download every record and every uploaded file as one zip at any time."}}, {"@type": "Question", "name": "Can it be our HOA's website too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each HOA gets a public community website that updates itself from the app: the calendar, board meetings, projects, news and public documents. Owner-only records stay behind the sign-in, and a volunteer webmaster can post without being able to delete anything."}}]}]</script>
 <script>
 (function(){
   var g=document.getElementById('lots');if(!g)return;

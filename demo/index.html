@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our HOA Office demo: click through it as a board member, owner, manager or bookkeeper</title>
-<meta name="description" content="Try Our HOA Office with sample data. Approve an invoice, see who is behind on dues, send a meeting notice, and turn off management access.">
+<title>HOA Software Demo: Try Our HOA Office as a Board Member, Owner or Manager</title>
+<meta name="description" content="Try Our HOA Office with sample data: approve invoices, track dues, send meeting notices, report a problem with a photo, update the community calendar and website. Nothing is saved.">
 <meta property="og:title" content="Try the Our HOA Office demo">
-<meta property="og:description" content="Click through Our HOA Office as a board member, an owner, the manager and the bookkeeper. Sample data, nothing is saved.">
+<meta property="og:description" content="Click through Our HOA Office as a board member, an owner, the manager, the bookkeeper and the webmaster. Sample data, nothing is saved.">
 <meta property="og:url" content="https://ourhoaoffice.com/demo/">
+<meta property="og:image" content="https://ourhoaoffice.com/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ourhoaoffice.com/demo/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,9 +29,8 @@ button{font:inherit;color:inherit}
 .stage{max-width:1180px;margin:0 auto;padding:8px 28px 64px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:start}
 .guide h1{font-weight:900;font-size:clamp(30px,3.4vw,44px);line-height:1.04;letter-spacing:-.03em;margin:10px 0 12px;max-width:16ch}
 .guide .lede{color:var(--ink-2);font-size:17px;margin:0 0 28px;max-width:34em}
-.rolepick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:26px}
-.rolepick button{border:0;background:#fff;padding:12px 8px;cursor:pointer;text-align:left;border-left:2px solid var(--ink)}
-.rolepick button:first-child{border-left:0}
+.rolepick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--ink);margin-bottom:26px}
+.rolepick button{border:0;background:#fff;padding:12px 8px;cursor:pointer;text-align:left}
 .rolepick b{display:block;font-size:15px}
 .rolepick span{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.3}
 .rolepick button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -96,6 +97,18 @@ button{font:inherit;color:inherit}
 .pulse{box-shadow:0 0 0 3px #fff,0 0 0 6px #B7791F !important}
 @media (prefers-reduced-motion:no-preference){.pulse{animation:pl 1.4s ease-in-out infinite}@keyframes pl{50%{box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(183,121,31,.45)}}}
 
+@media (max-width:1180px) and (min-width:981px){.rolepick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.shot{display:block;width:100%;height:120px;border-radius:10px;margin-top:8px;background:linear-gradient(160deg,#cfe6d8 0 55%,#9cc2a7 55% 100%);position:relative;overflow:hidden}
+.shot::before{content:"";position:absolute;left:46%;top:30%;width:28px;height:28px;border-radius:50%;background:#7fb3d9;box-shadow:0 0 0 10px rgba(127,179,217,.45),0 0 0 22px rgba(127,179,217,.25)}
+.shot::after{content:"Photo";position:absolute;right:8px;bottom:6px;font-size:11px;color:#14213D;background:#fff;border-radius:6px;padding:1px 6px}
+.site{border:1px solid #E1E6EC;border-radius:12px;overflow:hidden;background:#fff}
+.site .sh{background:linear-gradient(120deg,#0E8C82,#2D9CDB);color:#fff;padding:14px}
+.site .sh b{display:block;font-size:16px}.site .sh span{font-size:12px;opacity:.9}
+.site .sb{padding:10px 12px}.site h4{margin:10px 0 6px;font-size:13px}
+.site .it{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #EEF1F5;font-size:13px}
+.site .d{flex:none;width:38px;text-align:center;border-radius:8px;background:#E2F3F1;color:#0B5C56;font-weight:800;font-size:11px;line-height:1.1;padding:4px 0}
+.calrow{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E1E6EC;border-radius:12px;padding:10px 12px;margin-bottom:7px;width:100%;text-align:left}
+.calrow .d{flex:none;width:44px;text-align:center;border-radius:9px;background:#E2F3F1;color:#0B5C56;font-weight:800;font-size:12px;line-height:1.15;padding:5px 0}
 @media (max-width:980px){
   .stage{grid-template-columns:1fr;gap:28px}
   .phone{position:relative;top:0;margin:0 auto;width:min(400px,100%);height:760px}
@@ -103,9 +116,9 @@ button{font:inherit;color:inherit}
 }
 @media (max-width:560px){
   .top,.stage{padding-left:16px;padding-right:16px}
+  .top .cta{white-space:nowrap;font-size:13px;padding:8px 14px}.top .cta .long{display:none}
   .rolepick{grid-template-columns:1fr 1fr}
-  .rolepick button:nth-child(3){border-left:0}
-  .rolepick button:nth-child(n+3){border-top:2px solid var(--ink)}
+  .rolepick button:last-child{grid-column:span 2}
   .phone{border-width:6px;border-radius:30px;height:720px}
 }
 </style>
@@ -114,13 +127,13 @@ button{font:inherit;color:inherit}
 <header class="top">
   <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"/><path d="M8 16.5 17 9l9 7.5V25a1 1 0 0 1-1 1h-5v-6h-6v6H9a1 1 0 0 1-1-1z" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linejoin="round"/></svg>Our HOA Office</a>
   <span class="sample">Sample data for a made-up community. Nothing you click is saved.</span>
-  <a class="cta" href="/#contact">Talk to Dan</a>
+  <a class="cta" href="/contact/">Get a <span class="long">board&nbsp;</span>proposal</a>
 </header>
 
 <main class="stage">
   <div class="guide">
     <h1>Run Palm Cove HOA for a few minutes</h1>
-    <p class="lede">Pick who you are, then work down the list. The phone shows exactly what that person sees in Our HOA Office.</p>
+    <p class="lede">Pick who you are, then work down the list. The phone shows exactly what that person sees in Our HOA Office: board, owner, manager, bookkeeper or webmaster.</p>
     <div class="rolepick" role="group" aria-label="Who are you?" id="rolepick"></div>
     <ol class="tasks" id="tasks"></ol>
     <div class="next" id="next" aria-live="polite"></div>
@@ -128,6 +141,7 @@ button{font:inherit;color:inherit}
       <button class="linkbtn" type="button" id="reset">Start over</button>
       <a href="/">Back to Our HOA Office</a>
       <a href="/#price">See the price</a>
+      <a href="/contact/"><b>Get a proposal for your board</b></a>
     </div>
   </div>
   <div class="phone" aria-label="Our HOA Office on a phone">
@@ -141,7 +155,8 @@ var ROLES={
   board:{name:'Board',who:'Pat Rivera, President',label:'Board'},
   owner:{name:'Owner',who:'Olivia Grant, Unit 112',label:'Owner'},
   manager:{name:'Manager',who:'Morgan, Sample Management',label:'Management'},
-  bookkeeper:{name:'Bookkeeper',who:'Bea, Coastal Books',label:'Bookkeeper'}
+  bookkeeper:{name:'Bookkeeper',who:'Bea, Coastal Books',label:'Bookkeeper'},
+  webmaster:{name:'Webmaster',who:'Wes Park, Webmaster',label:'Webmaster'}
 };
 var TASKS={
   board:[
@@ -149,21 +164,32 @@ var TASKS={
     {id:'b2',t:'See who is behind on dues',go:'dues',target:'refer',h:'This comes from the bank report the bookkeeper uploaded. Refer the 94-day account to the attorney.'},
     {id:'b3',t:'Check homeowner insurance',go:'insurance',target:'askins',h:'141 of 186 homes have a policy on file. Ask the other 45 to upload theirs.'},
     {id:'b4',t:'Send a meeting notice',go:'meeting',target:'notice',h:'Owners who chose email get it now. Everyone else is listed for a mailed letter, with the date recorded.'},
-    {id:'b5',t:'Remove management access',go:'people',target:'mgmt',h:'One switch turns off every management login. Every record stays with the HOA.'}
+    {id:'b5',t:'Remove management access',go:'people',target:'mgmt',h:'One switch turns off every management login. Every record stays with the HOA.'},
+    {id:'b6',t:'Resend unanswered invitations',go:'people',target:'resend',h:'12 owners haven’t accepted their invitation yet. Send them all a fresh link at once.'},
+    {id:'b7',t:'Decide a webmaster’s removal request',go:'removal',target:'approverm',h:'The webmaster can post documents but can’t delete them. Taking one down needs a board admin.'}
   ],
   owner:[
     {id:'o1',t:'Pay dues',go:'home',target:'pay',h:'The button opens the HOA’s own bank payment page.'},
     {id:'o2',t:'Upload your home insurance',go:'insurance',target:'upload',h:'Only the board and the manager can see it, and you get a reminder before it ends.'},
     {id:'o3',t:'Request a guest parking pass',go:'parking',target:'pass',h:'Your guest’s plate goes to management to approve.'},
-    {id:'o4',t:'Read the meeting notice',go:'notice',target:'readnotice',h:'Every owner gets the notice and agenda, by email or by mail.'}
+    {id:'o4',t:'Read the meeting notice',go:'notice',target:'readnotice',h:'Every owner gets the notice and agenda, by email or by mail.'},
+    {id:'o5',t:'Report a problem with a photo',go:'report',target:'sendreport',h:'A sprinkler is flooding the sidewalk. Snap a photo and send it. Only you, the manager and the board see your report.'},
+    {id:'o6',t:'Check the community calendar',go:'calendar',target:'calsee',h:'Landscaping days, sealcoating and pool closures, plus board meetings added automatically from Meetings.'}
   ],
   manager:[
     {id:'m1',t:'Send an invoice for approval',go:'newinv',target:'sendinv',h:'The board is notified right away. Management can’t approve its own invoices.'},
-    {id:'m2',t:'See only what the board shares',go:'threads',target:'thread',h:'Board-only and attorney threads never appear for management.'}
+    {id:'m2',t:'See only what the board shares',go:'threads',target:'thread',h:'Board-only and attorney threads never appear for management.'},
+    {id:'m3',t:'Answer a resident’s report',go:'reports',target:'replyrep',h:'Olivia reported a flooding sprinkler with a photo. Reply, and she sees the status change on her phone.'}
   ],
   bookkeeper:[
     {id:'k1',t:'Mark an item entered in the books',go:'invoice:i3',target:'posted',h:'The board approved and paid this electric bill. Once it’s in the accounting software, mark it here so the board can see it.'},
     {id:'k2',t:'Upload the delinquency report',go:'duesnew',target:'report',h:'Export the aging report from the bank as a spreadsheet. The board is told right away.'}
+  ],
+  webmaster:[
+    {id:'w1',t:'Add sealcoating to the calendar',go:'caladd',target:'addcal',h:'The contractor sent new dates. Add them once and they show in the app and on the community website.'},
+    {id:'w2',t:'Post the November minutes',go:'records',target:'postmin',h:'Upload to the public Meetings folder. Owners see it in the app, and the public website lists it.'},
+    {id:'w3',t:'See the community website',go:'site',target:'siteview',h:'Palm Cove’s public website updates itself from the app: calendar, meetings, projects and public documents.'},
+    {id:'w4',t:'Ask the board to remove a document',go:'records',target:'askremove',h:'Webmasters can’t delete documents. They ask, and a board admin approves.'}
   ]
 };
 var S;
@@ -171,7 +197,8 @@ function fresh(){return {role:'board',screen:'home',task:null,done:{},stack:[],
   inv:{i1:{vendor:'Coastal Lawn Care',amt:'$2,450',what:'November landscaping',need:2,appr:['Terry Ames (Treasurer)'],status:'pending',file:'Invoice 1182.pdf'},
        i2:{vendor:'Bright Pool Service',amt:'$640',what:'Pump repair',need:1,appr:[],status:'pending',file:'BPS-3307.pdf'},
        i3:{vendor:'Florida Power & Light',amt:'$1,128',what:'Common area electric, November',need:1,appr:['Pat Rivera (President)'],status:'paid',ref:'ACH 88213',posted:false}},
-  referred:false,askedIns:false,notice:false,mgmt:true,ownerIns:false,pass:false,readNotice:false,newInv:false,report:false};}
+  referred:false,askedIns:false,notice:false,mgmt:true,ownerIns:false,pass:false,readNotice:false,newInv:false,report:false,
+  resent:false,rmDecided:false,reported:false,replied:false,calSeen:false,sealAdded:false,minutes:false,rmAsked:false,siteSeen:false};}
 S=fresh();
 
 var $=function(id){return document.getElementById(id)};
@@ -184,10 +211,10 @@ function renderGuide(){
   var all=TASKS[S.role].every(function(t){return S.done[t.id]});
   var nx=$('next');
   if(all){
-    var order=['board','owner','manager','bookkeeper'],i=order.indexOf(S.role),nr=order[(i+1)%4];
+    var order=['board','owner','manager','bookkeeper','webmaster'],i=order.indexOf(S.role),nr=order[(i+1)%5];
     var left=order.filter(function(r){return !TASKS[r].every(function(t){return S.done[t.id]})});
     if(left.length){nr=left.indexOf(nr)>-1?nr:left[0];nx.innerHTML='<p><b>That’s everything for the '+ROLES[S.role].name.toLowerCase()+'.</b> See the same HOA as the '+ROLES[nr].name.toLowerCase()+'.</p><button type="button" data-role="'+nr+'">Switch to '+ROLES[nr].name+'</button>';}
-    else nx.innerHTML='<p><b>You’ve run every part of Palm Cove HOA.</b> Our HOA Office is $4,999 once, and your HOA owns every record.</p><button type="button" onclick="location.href=\'/#contact\'">Talk to Dan about your HOA</button>';
+    else nx.innerHTML='<p><b>You’ve run every part of Palm Cove HOA.</b> Our HOA Office is $4,999 once, and your HOA owns every record.</p><button type="button" onclick="location.href=\'/contact/\'">Get a proposal for your board</button>';
     nx.classList.add('show');
   } else nx.classList.remove('show');
 }
@@ -195,12 +222,13 @@ function startTask(id){var t=TASKS[S.role].find(function(x){return x.id===id});S
 function complete(id){S.done[id]=true;if(S.task===id){var n=TASKS[S.role].find(function(t){return !S.done[t.id]});S.task=n?n.id:null;}}
 
 // ---------- phone ----------
-var ICON={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',inv:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',dues:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.6 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11',ins:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',ppl:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6',park:'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',thr:'M4 5h16v11H8l-4 4z'};
+var ICON={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',inv:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',dues:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.6 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11',ins:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5',ppl:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6',park:'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',thr:'M4 5h16v11H8l-4 4z',cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',web:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'};
 function ic(n){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[n]+'"/></svg>'}
 var TABS={board:[['home','Home','home'],['invoices','Invoices','inv'],['dues','Dues','dues'],['insurance','Insurance','ins'],['people','People','ppl']],
-  owner:[['home','Home','home'],['insurance','Insurance','ins'],['parking','Parking','park'],['notice','Notices','cal']],
-  manager:[['home','Home','home'],['invoices','Invoices','inv'],['threads','Threads','thr']],
-  bookkeeper:[['home','Home','home'],['invoices','Invoices','inv'],['duesnew','Dues','dues']]};
+  owner:[['home','Home','home'],['report','Report','cam'],['calendar','Calendar','cal'],['insurance','Insurance','ins'],['parking','Parking','park']],
+  manager:[['home','Home','home'],['invoices','Invoices','inv'],['reports','Reports','cam'],['threads','Threads','thr']],
+  bookkeeper:[['home','Home','home'],['invoices','Invoices','inv'],['duesnew','Dues','dues']],
+  webmaster:[['home','Home','home'],['calendar','Calendar','cal'],['records','Documents','doc'],['site','Website','web']]};
 function go(scr){S.stack.push(S.screen);S.screen=scr;render();}
 function back(){S.screen=S.stack.pop()||'home';render();}
 function badge(l,t){return '<span class="b '+l+'">'+t+'</span>'}
@@ -217,6 +245,7 @@ var SCREENS={
       if(!S.ownerIns)o+=alertRow('warn','Insurance','Upload your home insurance policy','insurance');
       o+=alertRow('info','Meeting','Board meeting Thu, Dec 17, 6:30 PM at the Clubhouse','notice');
       if(S.pass)o+=alertRow('mute','Parking','Guest pass for FL KTR-4471 is waiting for approval','parking');
+      if(S.reported)o+=alertRow(S.replied?'info':'warn','Report',S.replied?'Your sprinkler report is being handled':'Your sprinkler report was received','report');
     }
     if(r==='board'){o+='<div class="lbl">Needs attention</div>';
       if(S.inv.i1.status==='pending')o+=alertRow('warn','Approve','2 invoices need your approval','invoices');else o+=alertRow('warn','Approve','1 invoice needs your approval','invoices');
@@ -225,17 +254,26 @@ var SCREENS={
       if(!S.notice)o+=alertRow('warn','Notice','Board meeting Dec 17: notice not sent. Due by Dec 15.','meeting');
       if(S.newInv)o+=alertRow('warn','Approve','New from management: Sunshine Irrigation, $780','invoices');
       if(S.report)o+=alertRow('bad','Dues','New report from the bookkeeper: 5 homes behind','dues');
+      if(!S.rmDecided)o+=alertRow('warn','Documents','Webmaster asks to remove “2019 pool rules”','removal');
+      if(!S.resent)o+=alertRow('info','People','12 invitations not accepted yet','people');
     }
     if(r==='manager'){o+='<div class="lbl">Needs attention</div>';
       if(!S.mgmt)o+='<div class="note">The board turned off management access. In Our HOA Office, Morgan would now see a sign-in error. Turn access back on as the board to continue.</div>';
       o+=alertRow('info','Pay',S.inv.i1.status==='approved'?'Coastal Lawn Care $2,450 approved and ready to pay':'1 approved item ready to pay','invoices');
       o+=alertRow('info','Parking','1 guest pass request to review','threads');
+      if(S.reported&&!S.replied)o+=alertRow('warn','Report','New resident report with a photo: sprinkler flooding the sidewalk','reports');
+      else if(!S.replied)o+=alertRow('warn','Report','1 resident report waiting for a reply','reports');
     }
     if(r==='bookkeeper'){o+='<div class="lbl">Needs attention</div>';
       o+=alertRow('info','Books',(S.inv.i3.posted?'0':'1')+' approved item not yet entered in the books','invoices');
       if(!S.report)o+=alertRow('warn','Dues','The delinquency report is 33 days old. Upload this month’s.','duesnew');
     }
-    o+='<div class="lbl">Updates</div><div class="card sub">'+(r==='board'?'Terry Ames approved Coastal Lawn Care, $2,450 · 2 hr ago':r==='owner'?'Pool hours change to 8 AM–8 PM starting Jan 1':r==='manager'?'Board approved the gate repair quote':'Approved to pay: Florida Power & Light, $1,128')+'</div>';
+    if(r==='webmaster'){o+='<div class="lbl">Needs attention</div>';
+      if(!S.sealAdded)o+=alertRow('warn','Calendar','New sealcoating dates from the contractor','caladd');
+      if(!S.minutes)o+=alertRow('warn','Documents','November board minutes are ready to post','records');
+      o+='<div class="note mt">Webmasters see the calendar, public documents and the website. Invoices, dues, insurance and board threads stay private.</div>';
+    }
+    o+='<div class="lbl">Updates</div><div class="card sub">'+(r==='board'?'Terry Ames approved Coastal Lawn Care, $2,450 · 2 hr ago':r==='owner'?'Pool hours change to 8 AM–8 PM starting Jan 1':r==='manager'?'Board approved the gate repair quote':r==='webmaster'?'Board meeting Dec 17 was added to the calendar from Meetings':'Approved to pay: Florida Power & Light, $1,128')+'</div>';
     return {title:'Palm Cove HOA',body:o};},
   invoices:function(){var o='<div class="card sub">Rule: under $1,000 needs 1 director. $1,000 and up needs 2.</div>';
     if(S.role==='manager')o+='<button class="abtn" data-go="newinv">Send an invoice for approval</button>';
@@ -281,14 +319,15 @@ var SCREENS={
     return {title:'Meeting',back:1,body:o};},
   people:function(){var o='<div class="card sub">Board admins control who has access. The management company and attorney are guests.</div>';
     o+='<div class="card mt"><div style="display:flex;justify-content:space-between;align-items:center"><b>Management company access</b>'+(S.mgmt?badge('ok','Active'):badge('bad','Removed'))+'</div><div class="sub mt">3 logins from Sample Management Co. Removing access never removes records.</div><button class="abtn '+(S.mgmt?'danger':'')+'" data-act="mgmt">'+(S.mgmt?'Remove management access':'Restore management access')+'</button></div>';
+    o+='<div class="card mt"><div style="display:flex;justify-content:space-between;align-items:center"><b>Invitations</b>'+(S.resent?badge('ok','Resent'):badge('warn','12 not accepted'))+'</div><div class="sub mt">'+(S.resent?'Fresh links sent to 12 owners just now. Old links stop working.':'Some owners never opened their invitation. Send them a fresh link.')+'</div>'+(S.resent?'':'<button class="abtn sec" data-act="resend">Resend all 12</button>')+'</div>';
     o+='<div class="lbl">People (218 active)</div>';
-    [['Pat Rivera','President',['info','Board']],['Terry Ames','Treasurer',['info','Board']],['Morgan Lee','Sample Management Co.',S.mgmt?['mute','Management']:['bad','Removed']],['Bea Ruiz','Coastal Books',['mute','Bookkeeper']],['Alex Kim','Kim & Ortiz, P.A.',['warn','Attorney']],['Olivia Grant','Unit 112',['ok','Owner']]].forEach(function(p){o+='<div class="row" style="cursor:default"><span class="g"><b>'+p[0]+'</b><br><span class="sub">'+p[1]+'</span></span>'+badge(p[2][0],p[2][1])+'</div>'});
+    [['Pat Rivera','President',['info','Board']],['Terry Ames','Treasurer',['info','Board']],['Morgan Lee','Sample Management Co.',S.mgmt?['mute','Management']:['bad','Removed']],['Bea Ruiz','Coastal Books',['mute','Bookkeeper']],['Alex Kim','Kim & Ortiz, P.A.',['warn','Attorney']],['Olivia Grant','Unit 112',['ok','Owner']],['Wes Park','Webmaster',['mute','Webmaster']]].forEach(function(p){o+='<div class="row" style="cursor:default"><span class="g"><b>'+p[0]+'</b><br><span class="sub">'+p[1]+'</span></span>'+badge(p[2][0],p[2][1])+'</div>'});
     return {title:'People & access',back:1,body:o};},
-  parking:function(){var o='<div class="card sub">Guest passes up to 7 days. Management approves each one.</div>';
+  parking:function(){var o='<div class="card sub">Guest passes up to 7 days. Management approves each one, and security can check a plate from a private link.</div>';
     if(!S.pass)o+='<div class="card mt"><b>Request a guest pass</b><label class="fld"><span>Plate</span><input value="FL KTR-4471" readonly></label><label class="fld"><span>Vehicle</span><input value="Silver Honda CR-V" readonly></label><label class="fld"><span>How many days</span><input value="3" readonly></label><button class="abtn" data-act="pass">Request pass</button></div>';
     o+='<div class="lbl">Your passes</div>';
     if(S.pass)o+='<div class="row" style="cursor:default"><span class="g"><b>FL KTR-4471</b><br><span class="sub">Guest · Dec 4 to Dec 7</span></span>'+badge('warn','Waiting for approval')+'</div>';
-    o+='<div class="row" style="cursor:default"><span class="g"><b>FL BNQ-2290</b><br><span class="sub">Resident · through Nov 2027</span></span>'+badge('ok','Valid')+'</div>';
+    o+='<div class="row" style="cursor:default"><span class="g"><b>FL BNQ-2290</b><br><span class="sub">Guest · Nov 21 to Nov 23</span></span>'+badge('mute','Ended')+'</div>';
     return {title:'Parking',body:o};},
   notice:function(){var o='<div class="card"><div class="sub">Notice of board meeting</div><b style="font-size:17px">Board meeting, Thursday, December 17 at 6:30 PM</b><div class="sub">Clubhouse, 100 Palm Cove Way</div></div>';
     o+='<div class="lbl">Agenda</div><div class="card"><div>1. Call to order</div><div>2. Approve November minutes</div><div>3. Treasurer’s report</div><div>4. Gate repair quotes</div><div>5. Owner comments</div></div>';
@@ -302,6 +341,49 @@ var SCREENS={
     o+='<button class="row" data-act="thread"><span class="g"><b>Front gate repair</b><br><span class="sub">Board + management · 3 quotes attached</span></span>'+badge('info','Shared')+'</button>';
     o+='<div class="note mt">Hidden from management in this HOA: 2 board-only threads and 1 board-and-attorney thread.</div>';
     return {title:'Threads',body:o};},
+  report:function(){var o='';
+    if(!S.reported){o+='<div class="card"><b>Report a problem</b><label class="fld"><span>What kind</span><input value="Landscaping or irrigation" readonly></label><label class="fld"><span>Where</span><input value="By the mailboxes on Heron Way" readonly></label><label class="fld"><span>What’s happening</span><input value="A sprinkler is flooding the sidewalk" readonly></label><span class="shot" aria-label="Photo of the flooding sprinkler"></span><button class="abtn" data-act="sendreport">Send report</button><div class="sub mt">Goes to the property manager and the board. Never to the neighbor it’s about.</div></div>';}
+    else{o+='<div class="card"><div style="display:flex;justify-content:space-between"><b>Sprinkler flooding the sidewalk</b>'+(S.replied?badge('info','Being handled'):badge('warn','Received'))+'</div><div class="sub">Heron Way mailboxes · 1 photo</div><span class="shot"></span>'+(S.replied?'<div class="lbl">Reply from Morgan (management)</div><div class="card">Thanks, Olivia. Palm Cove Irrigation is coming Thursday to replace the valve.</div>':'<div class="note mt">Sent to the property manager and the board. You’ll see each update here.</div>')+'</div>';}
+    return {title:'Report a problem',body:o};},
+  reports:function(){var o='<div class="card sub">Reports from residents, with photos. Only the person who reported it, the manager and the board can see each one.</div><div class="lbl">Open reports</div>';
+    o+='<div class="card"><div style="display:flex;justify-content:space-between"><b>Sprinkler flooding the sidewalk</b>'+(S.replied?badge('info','Being handled'):badge('warn','Received'))+'</div><div class="sub">Olivia Grant, Unit 112 · Landscaping or irrigation · Heron Way mailboxes</div><span class="shot"></span>'+(S.replied?'<div class="note mt">You replied: “Palm Cove Irrigation is coming Thursday to replace the valve.” Olivia was notified.</div>':'<label class="fld"><span>Reply</span><input value="Thanks, Olivia. Palm Cove Irrigation is coming Thursday to replace the valve." readonly></label><button class="abtn" data-act="replyrep">Reply and mark being handled</button>')+'</div>';
+    o+='<div class="row" style="cursor:default"><span class="g"><b>Pool gate latch sticking</b><br><span class="sub">Unit 47 · Pool or amenities</span></span>'+badge('info','Being handled')+'</div>';
+    return {title:'Resident reports',body:o};},
+  calendar:function(){var o='<div class="card sub">Landscaping, projects and pool schedules. Board meetings come in automatically from Meetings.</div><div class="lbl">December</div>';
+    function row(d,t,s,b,act){return '<'+(act?'button data-act="'+act+'"':'div')+' class="calrow"><span class="d">'+d+'</span><span class="g" style="flex:1"><b>'+t+'</b><br><span class="sub">'+s+'</span></span>'+(b||'')+'</'+(act?'button':'div')+'>';}
+    o+=row('DEC<br>8','Landscaping','Weekly · Tuesdays · front entrance and Heron Way',badge('mute','Landscaping'));
+    o+=row('DEC<br>14','Pool closed for resurfacing','Dec 14 to Dec 18',badge('info','Pool'));
+    o+=row('DEC<br>17','Board meeting','6:30 PM · Clubhouse · from Meetings',badge('warn','Meeting'),S.role==='owner'&&!S.calSeen?'calsee':null);
+    o+='<div class="lbl">January</div>';
+    if(S.sealAdded)o+=row('JAN<br>12','Sealcoating: Heron Way','Jan 12 to Jan 13 · no parking on Heron Way',badge('info','Project'));
+    o+=row('JAN<br>12','Roofing meeting','6:00 PM · Clubhouse · from Meetings',badge('warn','Meeting'));
+    if(S.role==='webmaster'&&!S.sealAdded)o+='<button class="abtn" data-go="caladd">Add to the calendar</button>';
+    return {title:'Calendar',body:o};},
+  caladd:function(){var o='';
+    if(S.sealAdded)o+='<div class="note">Added. It’s on the app calendar and the community website, and owners on Heron Way see it on their home screen.</div>';
+    else o+='<div class="card"><label class="fld" style="margin-top:0"><span>What</span><input value="Sealcoating: Heron Way" readonly></label><label class="fld"><span>Kind</span><input value="Project" readonly></label><div class="grid2"><label class="fld"><span>Starts</span><input value="01/12/2027" readonly></label><label class="fld"><span>Ends</span><input value="01/13/2027" readonly></label></div><label class="fld"><span>Note</span><input value="No parking on Heron Way both days" readonly></label><label class="fld"><span>Who sees it</span><input value="Everyone, and the public website" readonly></label><button class="abtn" data-act="addcal">Add to the calendar</button></div>';
+    return {title:'Add to the calendar',back:1,body:o};},
+  records:function(){var o='<div class="card sub">Meetings and notices · 2026 · <b>Public</b>. Webmasters can add documents to public and owner folders. Only the board can take one down.</div>';
+    if(!S.minutes)o+='<div class="card mt"><b>Upload</b><label class="fld"><span>File</span><input value="November board minutes.pdf" readonly></label><button class="abtn" data-act="postmin">Post to the public folder</button></div>';
+    o+='<div class="lbl">Documents</div>';
+    if(S.minutes)o+='<div class="row" style="cursor:default"><span class="g"><b>November board minutes.pdf</b><br><span class="sub">Posted just now by Wes</span></span>'+badge('ok','Public')+'</div>';
+    o+='<div class="row" style="cursor:default"><span class="g"><b>October board minutes.pdf</b><br><span class="sub">Nov 2</span></span>'+badge('ok','Public')+'</div>';
+    o+='<div class="card mt"><div style="display:flex;justify-content:space-between"><b>Old parking map.pdf</b>'+(S.rmAsked?badge('warn','Removal requested'):badge('ok','Public'))+'</div>'+(S.rmAsked?'<div class="sub mt">The board was asked to remove it. It stays up until a board admin approves.</div>':'<button class="abtn sec" data-act="askremove">Ask the board to remove it</button>')+'</div>';
+    return {title:'Documents',body:o};},
+  removal:function(){var o='<div class="card"><div class="sub">Removal request from Wes Park (Webmaster)</div><b style="font-size:16px">2019 pool rules.pdf</b><div class="sub">Rules and forms · Public</div><div class="mt">Reason: “Replaced by the 2026 pool rules.”</div><div class="mt">'+(S.rmDecided?badge('ok','Approved: archived and logged'):badge('warn','Waiting for a board admin'))+'</div></div>';
+    if(!S.rmDecided)o+='<button class="abtn" data-act="approverm">Approve removal</button><button class="abtn sec">Keep it up</button>';
+    else o+='<div class="note mt">Archived, not destroyed. It’s hidden from owners and the website, kept in the records, and can be restored.</div>';
+    return {title:'Removal request',back:1,body:o};},
+  site:function(){var o='<div class="sub" style="margin-bottom:8px">palmcove.ourhoaoffice.com</div><div class="site"><div class="sh"><b>Palm Cove</b><span>A community of 186 homes</span></div><div class="sb">';
+    o+='<h4>Coming up</h4><div class="it"><span class="d">DEC<br>17</span>Board meeting · 6:30 PM · Clubhouse</div>';
+    if(S.sealAdded)o+='<div class="it"><span class="d">JAN<br>12</span>Sealcoating: Heron Way</div>';
+    o+='<div class="it"><span class="d">JAN<br>12</span>Roofing meeting · 6:00 PM</div>';
+    o+='<h4>Projects</h4><div class="it">Front gate replacement '+badge('info','In progress')+'</div>';
+    o+='<h4>Documents</h4>'+(S.minutes?'<div class="it">November board minutes</div>':'')+'<div class="it">October board minutes</div>';
+    o+='<h4>Owners</h4><div class="it">Sign in for owner-only records</div></div></div>';
+    if(!S.siteSeen)o+='<button class="abtn" data-act="siteview">Got it: no one edits the website by hand</button>';
+    else o+='<div class="note mt">Calendar items, meetings, projects (never costs) and public documents flow here from the app.</div>';
+    return {title:'Community website',body:o};},
   duesnew:function(){var o='';
     if(S.report)o+='<div class="note">Sent to the board: 5 homes behind, $4,350 past due. They were notified right away.</div>';
     else o+='<div class="card"><div class="grid2"><label class="fld" style="margin-top:0"><span>As of</span><input value="12/31/2026" readonly></label><label class="fld" style="margin-top:0"><span>From</span><input value="AssociationPrime" readonly></label></div><label class="fld"><span>Delinquency report (spreadsheet)</span><input value="aged-receivables-dec.csv" readonly></label><div class="sub mt">Unit, owner, balance and days past due are read from the column headings.</div><button class="abtn" data-act="report">Send to the board</button></div>';
@@ -313,7 +395,7 @@ function render(){
   renderGuide();
   var sc=S.screen.split(':'),fn=SCREENS[sc[0]],v=fn(sc[1]);
   var tabs=TABS[S.role];
-  var curTab=tabs.some(function(t){return t[0]===sc[0]})?sc[0]:(sc[0]==='invoice'?'invoices':sc[0]==='meeting'?'home':sc[0]==='people'?'people':'home');
+  var curTab=tabs.some(function(t){return t[0]===sc[0]})?sc[0]:(sc[0]==='invoice'?'invoices':sc[0]==='caladd'?'calendar':'home');
   var h='<div class="bar">'+(v.back?'<button class="back" data-back="1" aria-label="Back">‹</button>':'')+'<h2>'+v.title+'</h2><span class="chip">'+ROLES[S.role].label+'</span></div>';
   h+='<div class="scr" id="scr">'+v.body+'</div>';
   h+='<nav class="tabs">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'"'+(t[0]===curTab?' aria-current="page"':'')+'>'+ic(t[2])+t[1]+'</button>'}).join('')+'</nav>';
@@ -338,6 +420,15 @@ var ACT={
   thread:function(){complete('m2');render();toast('Only shared threads appear for management.');},
   posted:function(el){S.inv[el.dataset.id].posted=true;complete('k1');render();toast('Marked entered in the books.');},
   report:function(){S.report=true;complete('k2');render();toast('Sent to the board.');},
+  resend:function(){S.resent=true;complete('b6');render();toast('Fresh invitation links sent to 12 owners.');},
+  approverm:function(){S.rmDecided=true;complete('b7');render();toast('Approved. Archived and logged, and it can be restored.');},
+  sendreport:function(){S.reported=true;complete('o5');render();toast('Sent to the property manager and the board.');},
+  calsee:function(){S.calSeen=true;complete('o6');render();toast('Board meetings show up here as soon as they’re scheduled.');},
+  replyrep:function(){S.replied=true;complete('m3');render();toast('Replied. Olivia sees “Being handled” on her phone.');},
+  addcal:function(){S.sealAdded=true;complete('w1');render();toast('Added to the calendar and the community website.');},
+  postmin:function(){S.minutes=true;complete('w2');render();toast('Posted. Owners and the website see it now.');},
+  askremove:function(){S.rmAsked=true;complete('w4');render();toast('Sent to the board. It stays up until a board admin approves.');},
+  siteview:function(){S.siteSeen=true;complete('w3');render();toast('The website updates itself from the app.');},
   csv:function(){toast('Downloads a spreadsheet for QuickBooks or Excel. (Not in the demo.)');}
 };
 
@@ -354,5 +445,6 @@ $('reset').addEventListener('click',function(){S=fresh();startTask('b1');});
 startTask('b1');
 })();
 </script>
+<script src="/lead.js" defer></script>
 </body>
 </html>
