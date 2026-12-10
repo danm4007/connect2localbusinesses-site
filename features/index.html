@@ -13,22 +13,22 @@ main{max-width:1180px;margin:auto;padding:32px 20px 60px}.mast{display:flex;alig
 </style></head><body>
 <header><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt=""> Our HOA Office</a><nav aria-label="Site"><a href="/demo/">Guided tour</a><a href="/#compare">Compare</a><a href="/#custom">Custom apps</a><a href="/#price">Pricing</a><a href="/#contact">Talk to Dan</a></nav></header>
 <main><div class="mast"><div><p class="kicker">Interactive demo</p><h1>Palm Cove HOA</h1><p class="sub">A sample community of 186 homes</p></div>
-<div class="controls"><label>Management model<select id="model"><option>Board &amp; manager</option><option>Self-managed</option></select></label><label>View as<select id="role"><option>Board</option><option>Manager</option><option>Resident</option></select></label><button class="quiet" id="reset">Reset demo</button></div></div>
+<div class="controls"><label>Management model<select id="model"><option>Board &amp; manager</option><option>Self-managed</option></select></label><label>View as<select id="role"><option>Board</option><option>Manager</option><option>Bookkeeper</option><option>Resident</option></select></label><button class="quiet" id="reset">Reset demo</button></div></div>
 <div class="shell"><nav class="side" id="sections" aria-label="Community workspace"></nav><div><section id="workspace" aria-label="Workspace"></section><p id="message" role="status"></p></div></div>
 <div class="cta"><span><b>Want it built around your HOA?</b> I also build custom HOA apps.</span><a href="/#custom">See custom apps</a></div>
-<footer>Fictional records. Changes last for this visit. <a href="/demo/">Explore the accounting and insurance tour</a>.</footer></main>
+<footer>Fictional community and sample data. Changes last for this visit. <a href="/demo/">Explore the accounting and insurance tour</a>.</footer></main>
 <script>
 const stages=['Request','Topic','Quote','Assigned','Invoice','Paid','Resident updated'];
 const transitions=['Route to landscaping','Request a quote','Assign the repair','Record sample invoice','Record sample payment','Update resident'];
 const notes=['A sprinkler beside the mailboxes is flooding the sidewalk.','The request is in the landscaping work queue.','Palm Cove Irrigation quoted $340 for a replacement valve.','Palm Cove Irrigation has the work order for the approved $340 repair.','The valve is repaired. Invoice PCI-104 matches the $340 quote.','The ledger shows the $340 repair payment. The resident is waiting for confirmation.','The resident received the repair summary and the request is closed.'];
 const records={
- Architectural:['Fence request · 4412 Palm Cove Dr','Architectural request • Owner applied December 2 • 2 of 3 directors approved','The owner answered the same questions as your paper form and attached a site plan. Only the full board decides: every director approves in the app (unanimous consent), or the board votes at its next meeting. Two directors have approved.','Cast the last director vote','Unanimous: all 3 directors approved. A PDF decision letter saying so was filed under Architectural applications, 2026, and the owner was notified.'],
+ Architectural:['Fence request · 4412 Palm Cove Dr','Architectural request • Owner applied December 2 • On the December 10 board meeting agenda','The owner answered the same questions as your paper form and attached a site plan. The app collected the application and prepared it for review. The board decides at its noticed meeting, then records the decision here.','Record the meeting decision','Recorded: approved at the December 10 board meeting. A PDF decision letter was filed under Architectural applications, 2026, and the owner was notified.'],
  Threads:['Roof replacement','Topic thread • Audience: Board + manager','Three directors and the manager are discussing phasing. Next: agree instructions for the contractor, then record the decision so it is easy to find later.','Record the decision','Decision recorded: two-phase replacement, first phase begins in spring. The thread shows who decided and when.'],
  'To-do':['Poolhouse backflow test','Action list • Property manager • Due December 30','Schedule the test before December 30 and keep the passing report. The manager and the board were both notified when this item was created.','Mark done','Done December 6. The board was notified and the report was filed in Records.'],
  Records:['December board minutes','Records vault • Meetings and notices • 2026 • December','Draft minutes are ready. The vault keeps folders by year, and you can import your existing files and older email history in bulk.','File the minutes','Filed under Meetings and notices, 2026, December. Search finds it across every folder and year.'],
  Calendar:['Sealcoating schedule','Heron Way • December 8','A contractor requested a one-day delay. Review the new date and notify the 22 affected homes.','Publish revised date','Scheduled for December 9. A revised notice is listed for 22 homes.'],
  Vendors:['Coastal Gate Service','Insurance renewal','The gate contractor’s insurance certificate is due before its next service visit.','Request updated certificate','Certificate requested. Vendor follow-up is pending.'],
- Votes:['Pool pump replacement','Motion 26-08 • $2,480','Two directors voted in favor. Cast the third vote to record the majority decision.','Vote in favor','Motion carried with three votes in favor.'],
+ Votes:['Pool pump replacement','Motion 26-08 • $2,480 • December 10 board meeting','The motion is on the meeting agenda. After the meeting, record how each director voted so it matches the minutes.','Record the meeting vote','Recorded: motion carried 3 to 0 at the December 10 meeting. Added to the draft minutes.'],
  Committees:['Architectural review','Patio screen • Lot 18','The application is complete and ready for committee review.','Schedule review','The application is on the December 8 committee docket.'],
  Parking:['Overnight guest pass','Lot 24 • Pool lot','A resident has requested a one-night exception for a guest vehicle.','Approve one night','One-night exception approved. The resident can view the decision.'],
  Agenda:['December board meeting','Clubhouse • December 10 at 6:30 p.m.','The draft includes the landscaping renewal, roof bids and operating budget.','Publish sample agenda','Agenda published to the sample resident view.'],
@@ -47,6 +47,7 @@ const attn=[
  ['n9','Board','Get FPL account access','board only','info','To do','b'],
  ['n10','Board','Confirm the pool resurfacing quote matches the contract','','info','To do','bm']
 ];
+const BOARD_ONLY=new Set(['Architectural','Votes']);// only directors act on these
 const newTabs=new Set(['Architectural','Threads','To-do','Records']);
 const audiences=['Board only','Board + manager','Board + attorney','Board + manager + attorney'];
 const $=id=>document.getElementById(id);
@@ -54,35 +55,50 @@ let step=0, page='Overview', results=new Set(), aud=1, attnDone=new Set(), invP=
 function sections(){
  const r=$('role').value, self=$('model').value==='Self-managed';
  if(r==='Resident')return ['Overview','Requests','Architectural','Calendar','Parking','Agenda'];
+ if(r==='Bookkeeper')return ['Overview','Requests','Records'];
  let list=['Overview','Requests',...Object.keys(records)];
  if(r!=='Board')list=list.filter(n=>n!=='Votes');
  if(self)list=list.filter(n=>n!=='To-do');
  return list;
 }
 function openPage(name){page=name;$('message').textContent='';render();}
+function invoiceRow(r){
+ const self=$('model').value==='Self-managed';
+ if(step<4)return r==='Bookkeeper'?'<li><span class="tag info">Waiting</span><span><b>Nothing to enter yet</b> <small>· approved invoices appear here, ready for the books</small></span></li>':'<li><span class="tag info">Follow</span><span><b>Repair PC-024: sprinkler flooding the sidewalk</b> <small>· follow it below, from resident request to paid invoice</small></span></li>';
+ if(step>=5)return '<li><span class="tag ok">Done</span><span><b>Palm Cove Irrigation, $340</b> <small>· approved by the President and the Treasurer, entered by the bookkeeper</small></span></li>';
+ if(invP&&invT){const pay=r==='Bookkeeper'||(r==='Board'&&self);return '<li><span class="tag ok">Ready</span><span><b>Ready for the bookkeeper: Palm Cove Irrigation, $340</b> <small>· President and Treasurer approved</small></span>'+(pay?'<span class="btns"><button class="action" style="margin:0" data-advance>Record payment</button></span>':'')+'</li>';}
+ const status=(invP?'President approved. ':'')+(invT?'Treasurer approved. ':'')+'Awaiting '+(!invP&&!invT?'the President and the Treasurer':!invP?'the President':'the Treasurer')+'.';
+ let btns='';
+ if(r==='Board'){if(!invP)btns+='<button class="action" style="margin:0" data-inv="P">Approve as President</button>';if(!invT)btns+='<button class="action" style="margin:0" data-inv="T">Approve as Treasurer</button>';}
+ return '<li><span class="tag warn">Approve</span><span><b>Invoice PCI-104: Palm Cove Irrigation, $340</b> <small>· '+status+(r==='Board'?'':' Only they can approve it.')+'</small></span>'+(btns?'<span class="btns">'+btns+'</span>':'')+'</li>';
+}
 function attention(){
  const r=$('role').value;if(r==='Resident')return '';
  const self=$('model').value==='Self-managed';
- const items=attn.filter(a=>!attnDone.has(a[0])&&(r==='Board'||a[6]==='bm'));
- let rows='';
- if(invP&&invT){rows+='<li><span class="tag ok">Done</span><span><b>Palm Cove Irrigation, $340</b> <small>· approved by the President and the Treasurer, ready to pay</small></span></li>';}
- else{
-  const status=(invP?'President approved. ':'')+(invT?'Treasurer approved. ':'')+(r==='Board'?'Both are required before it can be paid.':'Only the President and the Treasurer can approve.');
-  let btns='';
-  if(r==='Board'){if(!invP)btns+='<button class="action" style="margin:0" data-inv="P">Approve as President</button>';if(!invT)btns+='<button class="action" style="margin:0" data-inv="T">Approve as Treasurer</button>';}
-  rows+='<li><span class="tag warn">Approve</span><span><b>Invoice: Palm Cove Irrigation, $340</b> <small>· '+status+'</small></span>'+(btns?'<span class="btns">'+btns+'</span>':'')+'</li>';
- }
+ const items=r==='Bookkeeper'?[]:attn.filter(a=>!attnDone.has(a[0])&&(r==='Board'||a[6]==='bm'));
+ let rows=invoiceRow(r);
  rows+=items.map(a=>{const own=self&&a[1]==='Manager'?'Board':a[1];return '<li><span class="tag '+a[4]+'">'+a[5]+'</span><span><b>'+own+': '+a[2]+'</b>'+(a[3]?' <small>· '+a[3]+'</small>':'')+'</span><button class="quiet" data-adone="'+a[0]+'">Mark done</button></li>';}).join('');
- if(!items.length)rows+='<li class="empty">Nothing else waiting. Nice work.</li>';
- return '<article class="panel att"><p class="kicker">Home</p><h2>Needs attention <span class="count">'+(items.length+(invP&&invT?0:1))+'</span></h2><p class="sub">The top items for '+(r==='Board'?'the board':'the property manager')+', most urgent first. Overdue items turn red. This is the first thing everyone sees when they sign in.</p><ul class="list">'+rows+'</ul></article>';
+ if(!items.length&&r!=='Bookkeeper')rows+='<li class="empty">Nothing else waiting. Nice work.</li>';
+ const who={Board:'the board',Manager:'the property manager',Bookkeeper:'the bookkeeper'}[r];
+ return '<article class="panel att"><p class="kicker">Home</p><h2>Needs attention <span class="count">'+(items.length+1)+'</span></h2><p class="sub">The top items for '+who+', most urgent first. Overdue items turn red. This is the first thing everyone sees when they sign in.</p><ul class="list">'+rows+'</ul></article>';
 }
 function workflow(){
- const resident=$('role').value==='Resident';
+ const r=$('role').value, resident=r==='Resident', self=$('model').value==='Self-managed';
  const current=resident&&step>0&&step<6?'In progress':stages[step];
  const detail=resident&&step>0&&step<6?'The association is working on your request. Check here for a final update.':notes[step];
  return '<article class="panel"><p class="kicker">Repair request · PC-024</p><h2>Sprinkler flooding the sidewalk</h2><span class="status">'+current+'</span><p>'+detail+'</p>'+
  (resident?'':'<ol class="track" aria-label="Repair progress">'+stages.map((s,i)=>'<li '+(i<step?'class="done"':i===step?'aria-current="step"':'')+'>'+s+'</li>').join('')+'</ol>')+
- (!resident&&step<6?'<button class="action" data-advance>'+transitions[step]+'</button>':'')+'</article>';
+ workButton(r,self)+'</article>';
+}
+function workButton(r,self){
+ if(r==='Resident'||step>=6)return '';
+ if(step===4){
+  if(!(invP&&invT))return '<p class="sub" style="margin-top:12px"><b>Awaiting the President and the Treasurer.</b> The invoice can’t be paid until both approve it'+(r==='Board'?' in Needs attention above':'')+'.</p>';
+  if(r==='Bookkeeper'||(r==='Board'&&self))return '<button class="action" data-advance>Record payment</button>';
+  return '<p class="sub" style="margin-top:12px"><b>Ready for the bookkeeper.</b> Both signers approved. The bookkeeper records the payment.</p>';
+ }
+ if(r==='Bookkeeper')return '<p class="sub" style="margin-top:12px">The '+(self?'board':'manager')+' moves this along. You’ll see it when an approved invoice is ready for the books.</p>';
+ return '<button class="action" data-advance>'+transitions[step]+'</button>';
 }
 function audienceControl(){
  const self=$('model').value==='Self-managed';
@@ -93,19 +109,21 @@ function record(name){
  const [title,meta,detail,action,done]=records[name];
  const resident=$('role').value==='Resident';
  const pending={Architectural:'Your fence application is with the board for review. You will get the decision letter here.',Parking:'Your guest pass is awaiting review.',Agenda:'The board has not published the December agenda yet.',Calendar:'Heron Way sealcoating is scheduled for December 8.'};
+ const role=$('role').value, director=role==='Board';
+ if(name==='Threads'&&role==='Manager'&&(aud===0||aud===2))return '<article class="panel"><p class="kicker">Threads</p><h2>No threads shared with you</h2><p class="sub">The board set the roof replacement thread to “'+audiences[aud]+'”, so the manager can’t open it or see its messages. Switch to the Board view to change who can see it.</p></article>';
  let extra='';
- if(name==='Threads'&&!resident){extra=audienceControl();}
+ if(name==='Threads'&&director){extra=audienceControl();}
  if(name==='To-do'&&!resident){
    const mgr=$('role').value==='Manager';
    extra='<ul class="list"><li><span><b>Send the Jan 10 board meeting notice</b><br><small>Property manager • notification sent</small></span></li><li><span><b>File the signed pool maintenance agreement</b><br><small>Property manager • notification sent</small></span></li>'+(mgr?'':'<li><span><b>Decide the TruGreen renewal</b><br><small>Board only • the manager does not see this item</small></span></li>')+'</ul>';
  }
- return '<article class="panel"><p class="kicker">'+name+'</p><h2>'+title+'</h2><p class="sub">'+meta+'</p><span class="status">'+(results.has(name)?'Updated':resident?'Community update':'Open')+'</span>'+(name==='Threads'?'<span class="aud">'+audiences[aud]+'</span>':'')+'<p>'+(results.has(name)?done:resident?pending[name]:detail)+'</p>'+extra+(!resident&&!results.has(name)?'<button class="action" data-resolve>'+action+'</button>':'')+'</article>';
+ return '<article class="panel"><p class="kicker">'+name+'</p><h2>'+title+'</h2><p class="sub">'+meta+'</p><span class="status">'+(results.has(name)?'Updated':resident?'Community update':'Open')+'</span>'+(name==='Threads'?'<span class="aud">'+audiences[aud]+'</span>':'')+'<p>'+(results.has(name)?done:resident?pending[name]:detail)+'</p>'+extra+(!resident&&!results.has(name)&&(director||!(BOARD_ONLY.has(name)||name==='Threads'))?'<button class="action" data-resolve>'+action+'</button>':(!resident&&!director&&!results.has(name)&&(BOARD_ONLY.has(name)||name==='Threads')?'<p class="sub" style="margin-top:12px">Only directors can record this decision.</p>':''))+'</article>';
 }
 function render(){
  const names=sections();if(!names.includes(page))page='Overview';
  $('sections').innerHTML=names.map(n=>'<button data-page="'+n+'" '+(n===page?'aria-current="page"':'')+'>'+n+(newTabs.has(n)?'<span class="new">New</span>':'')+'</button>').join('');
  let content=page==='Requests'?workflow():page==='Overview'?attention()+workflow():record(page);
- if(page==='Overview')content+='<div class="grid">'+names.filter(n=>records[n]).map(n=>'<button class="tile" data-page="'+n+'"><small>'+n+'</small><b>'+records[n][0]+'</b></button>').join('')+'</div>';
+ if(page==='Overview')content+='<div class="grid">'+names.filter(n=>records[n]).map(n=>'<button class="tile" data-page="'+n+'"><small>'+n+'</small><b>'+(n==='Threads'&&$('role').value==='Manager'&&(aud===0||aud===2)?'No threads shared with you':records[n][0])+'</b></button>').join('')+'</div>';
  $('workspace').innerHTML=content;
  const a=$('aud');if(a)a.onchange=()=>{aud=+a.value;$('message').textContent='Audience set to: '+audiences[aud]+'. Only those people can open this thread.';render();};
 }
@@ -113,8 +131,8 @@ document.querySelector('.shell').addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
  if(b.dataset.page){openPage(b.dataset.page);return;}
  if(b.dataset.adone){attnDone.add(b.dataset.adone);render();$('message').textContent='Marked done. The next item moves up the list.';return;}
- if(b.dataset.inv){if(b.dataset.inv==='P')invP=true;else invT=true;render();$('message').textContent=invP&&invT?'Both signers approved. The invoice is ready to pay.':(invP?'President approved. Waiting for the Treasurer.':'Treasurer approved. Waiting for the President.');return;}
- if(b.hasAttribute('data-advance')&&step<6){step++;render();$('message').textContent=stages[step]+' recorded.';}
+ if(b.dataset.inv){if(b.dataset.inv==='P')invP=true;else invT=true;render();$('message').textContent=invP&&invT?'Both signers approved. It now shows as ready for the bookkeeper.':(invP?'President approved. Waiting for the Treasurer.':'Treasurer approved. Waiting for the President.');return;}
+ if(b.hasAttribute('data-advance')&&step<6){if(step===4&&!(invP&&invT))return;step++;render();$('message').textContent=step===5?'Payment recorded and entered in the books.':stages[step]+' recorded.';}
  if(b.hasAttribute('data-resolve')){results.add(page);render();$('message').textContent=records[page][4];}
 });
 $('role').onchange=()=>openPage('Overview');
