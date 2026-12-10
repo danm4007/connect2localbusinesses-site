@@ -1,0 +1,6 @@
+RewriteEngine On
+# One preferred address: https://ourhoaoffice.com
+RewriteCond %{HTTP_HOST} ^www\.ourhoaoffice\.com$ [NC]
+RewriteRule ^(.*)$ https://ourhoaoffice.com/$1 [R=301,L]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
