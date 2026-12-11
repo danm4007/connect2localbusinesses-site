@@ -185,8 +185,8 @@ var TASKS={
     {id:'m4',t:'Send a home sale to the board',go:'leasenew',target:'sendlease',h:'Unit 54 is being sold. Attach the application and papers, even phone photos, and the board decides it.'}
   ],
   bookkeeper:[
-    {id:'k1',t:'Mark an item entered in the books',go:'invoice:i3',target:'posted',h:'The board approved and paid this electric bill. Once it’s in the accounting software, mark it here so the board can see it.'},
-    {id:'k3',t:'See QuickBooks bills come in',go:'qbo',target:'qbsee',h:'Keep entering bills in QuickBooks Online. New ones come into the app for the board to approve, and nothing is entered twice.'},
+    {id:'k3',t:'See QuickBooks bills come in',go:'qbo',target:'qbsee',h:'Start here. Keep entering bills in QuickBooks Online as you do now. New ones come into the app for the board to approve, and nothing is entered twice.'},
+    {id:'k1',t:'No QuickBooks? Mark an item entered in the books',go:'invoice:i3',target:'posted',h:'The alternative for HOAs that don’t use QuickBooks Online. The board approved and paid this electric bill. Once it’s in the accounting software, mark it here so the board can see it.'},
     {id:'k2',t:'Upload the delinquency report',go:'duesnew',target:'report',h:'Export the aging report from the bank as a spreadsheet. The board is told right away.'}
   ],
   webmaster:[
@@ -273,9 +273,9 @@ var SCREENS={
       else if(!S.replied)o+=alertRow('warn','Report','1 resident report waiting for a reply','reports');
     }
     if(r==='bookkeeper'){o+='<div class="lbl">Needs attention</div>';
-      o+=alertRow('info','Books',(S.inv.i3.posted?'0':'1')+' approved item not yet entered in the books','invoices');
-      if(!S.report)o+=alertRow('warn','Dues','The delinquency report is 33 days old. Upload this month’s.','duesnew');
       o+=alertRow('info','QuickBooks','New QuickBooks bills go to the board on their own','qbo');
+      if(!S.report)o+=alertRow('warn','Dues','The delinquency report is 33 days old. Upload this month’s.','duesnew');
+      o+=alertRow('mute','Books',(S.inv.i3.posted?'0':'1')+' approved item to mark entered in the books (only without QuickBooks)','invoices');
     }
     if(r==='webmaster'){o+='<div class="lbl">Needs attention</div>';
       if(!S.sealAdded)o+=alertRow('warn','Calendar','New sealcoating dates from the contractor','caladd');
@@ -300,7 +300,7 @@ var SCREENS={
     if(v.posted)o+='<div>Entered in the books by Bea<div class="sub">Just now</div></div>';
     o+='</div></div>';
     if(S.role==='board'&&v.status==='pending'&&v.appr.indexOf('Pat Rivera (President)')<0)o+='<button class="abtn" data-act="approve" data-id="'+id+'">Approve</button><button class="abtn danger">Reject</button>';
-    if(S.role==='bookkeeper'&&!v.posted&&v.status!=='pending')o+='<div class="card mt sub">Once this is in the accounting software, mark it so the board can see it’s in the books.</div><button class="abtn" data-act="posted" data-id="'+id+'">Mark entered in the books</button>';
+    if(S.role==='bookkeeper'&&!v.posted&&v.status!=='pending')o+='<div class="card mt sub">No QuickBooks Online? Once this is in your accounting software, mark it so the board can see it’s in the books. With QuickBooks, bills are tracked for you.</div><button class="abtn" data-act="posted" data-id="'+id+'">Mark entered in the books</button>';
     return {title:'Invoice',back:1,body:o};},
   dues:function(){var o='<div class="card"><div class="sub">As of Nov 30 · from AssociationPrime</div><div class="big">$3,900 past due</div><div>4 homes behind</div></div>';
     o+='<div class="lbl">How far behind</div><div class="card bars">';
