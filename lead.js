@@ -67,8 +67,12 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong.'); }); })
         .then(function () {
           store.set('ohoLeadName', d.name.trim().split(/\s+/)[0]);
-          if (window.gtag) window.gtag('event', 'generate_lead', { method: d.interest });
-          location.href = '/thanks/';
+          // Count the request in Google Analytics (when it's on) before leaving the page.
+          var went = false, go = function () { if (!went) { went = true; location.href = '/thanks/'; } };
+          if (window.gtag) {
+            window.gtag('event', 'generate_lead', { method: d.interest, transport_type: 'beacon', event_callback: go });
+            setTimeout(go, 1200);
+          } else go();
         })
         .catch(function (err) {
           btn.disabled = false; btn.textContent = 'Send my request';
