@@ -3,7 +3,7 @@
    While it is empty, nothing loads and nothing is tracked.
    lead.js already reports each contact-form request as a "generate_lead" event. */
 (function () {
-  var GA_ID = '';
+  var GA_ID = 'G-QS5WRH0QT9';
 
   if (!/^G-[A-Z0-9]+$/.test(GA_ID)) return;
   // Only count visits on the live site, not on previews or local copies.
