@@ -127,7 +127,7 @@ button{font:inherit;color:inherit}
 <header class="top">
   <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#14213D"/><path d="M8 16.5 17 9l9 7.5V25a1 1 0 0 1-1 1h-5v-6h-6v6H9a1 1 0 0 1-1-1z" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linejoin="round"/></svg>Our HOA Office</a>
   <span class="sample">Sample data for a made-up community. Nothing you click is saved.</span>
-  <a class="cta" href="/contact/">Get a <span class="long">board&nbsp;</span>proposal</a>
+  <a class="cta" href="/contact/">Get a&nbsp;<span class="long">board&nbsp;</span>proposal</a>
 </header>
 
 <main class="stage">
@@ -166,7 +166,9 @@ var TASKS={
     {id:'b4',t:'Send a meeting notice',go:'meeting',target:'notice',h:'Owners who chose email get it now. Everyone else is listed for a mailed letter, with the date recorded.'},
     {id:'b5',t:'Remove management access',go:'people',target:'mgmt',h:'One switch turns off every management login. Every record stays with the HOA.'},
     {id:'b6',t:'Resend unanswered invitations',go:'people',target:'resend',h:'12 owners haven’t accepted their invitation yet. Send them all a fresh link at once.'},
-    {id:'b7',t:'Decide a webmaster’s removal request',go:'removal',target:'approverm',h:'The webmaster can post documents but can’t delete them. Taking one down needs a board admin.'}
+    {id:'b7',t:'Decide a webmaster’s removal request',go:'removal',target:'approverm',h:'The webmaster can post documents but can’t delete them. Taking one down needs a board admin.'},
+    {id:'b8',t:'Decide a lease renewal',go:'lease',target:'leasevote',h:'Management sent Unit 208’s renewal with its papers. The board decided it at the December meeting. Record the vote.'},
+    {id:'b9',t:'Open the Legal section',go:'legal',target:'legalunlock',h:'A private, encrypted place for the board and the attorney, instead of email. Each visit needs a second code.'}
   ],
   owner:[
     {id:'o1',t:'Pay dues',go:'home',target:'pay',h:'The button opens the HOA’s own bank payment page.'},
@@ -179,10 +181,12 @@ var TASKS={
   manager:[
     {id:'m1',t:'Send an invoice for approval',go:'newinv',target:'sendinv',h:'The board is notified right away. Management can’t approve its own invoices.'},
     {id:'m2',t:'See only what the board shares',go:'threads',target:'thread',h:'Board-only and attorney threads never appear for management.'},
-    {id:'m3',t:'Answer a resident’s report',go:'reports',target:'replyrep',h:'Olivia reported a flooding sprinkler with a photo. Reply, and she sees the status change on her phone.'}
+    {id:'m3',t:'Answer a resident’s report',go:'reports',target:'replyrep',h:'Olivia reported a flooding sprinkler with a photo. Reply, and she sees the status change on her phone.'},
+    {id:'m4',t:'Send a home sale to the board',go:'leasenew',target:'sendlease',h:'Unit 54 is being sold. Attach the application and papers, even phone photos, and the board decides it.'}
   ],
   bookkeeper:[
     {id:'k1',t:'Mark an item entered in the books',go:'invoice:i3',target:'posted',h:'The board approved and paid this electric bill. Once it’s in the accounting software, mark it here so the board can see it.'},
+    {id:'k3',t:'See QuickBooks bills come in',go:'qbo',target:'qbsee',h:'Keep entering bills in QuickBooks Online. New ones come into the app for the board to approve, and nothing is entered twice.'},
     {id:'k2',t:'Upload the delinquency report',go:'duesnew',target:'report',h:'Export the aging report from the bank as a spreadsheet. The board is told right away.'}
   ],
   webmaster:[
@@ -198,7 +202,7 @@ function fresh(){return {role:'board',screen:'home',task:null,done:{},stack:[],
        i2:{vendor:'Bright Pool Service',amt:'$640',what:'Pump repair',need:1,appr:[],status:'pending',file:'BPS-3307.pdf'},
        i3:{vendor:'Florida Power & Light',amt:'$1,128',what:'Common area electric, November',need:1,appr:['Pat Rivera (President)'],status:'paid',ref:'ACH 88213',posted:false}},
   referred:false,askedIns:false,notice:false,mgmt:true,ownerIns:false,pass:false,readNotice:false,newInv:false,report:false,
-  resent:false,rmDecided:false,reported:false,replied:false,calSeen:false,sealAdded:false,minutes:false,rmAsked:false,siteSeen:false};}
+  resent:false,rmDecided:false,leaseDecided:false,legalOpen:false,saleSent:false,qbSeen:false,reported:false,replied:false,calSeen:false,sealAdded:false,minutes:false,rmAsked:false,siteSeen:false};}
 S=fresh();
 
 var $=function(id){return document.getElementById(id)};
@@ -255,9 +259,13 @@ var SCREENS={
       if(S.newInv)o+=alertRow('warn','Approve','New from management: Sunshine Irrigation, $780','invoices');
       if(S.report)o+=alertRow('bad','Dues','New report from the bookkeeper: 5 homes behind','dues');
       if(!S.rmDecided)o+=alertRow('warn','Documents','Webmaster asks to remove “2019 pool rules”','removal');
+      if(!S.leaseDecided)o+=alertRow('warn','Leasing','Unit 208 lease renewal: record the board’s decision','lease');
+      if(S.saleSent)o+=alertRow('warn','Leasing','New from management: Unit 54 home sale','lease');
+      if(!S.legalOpen)o+=alertRow('info','Legal','Something new in Legal','legal');
       if(!S.resent)o+=alertRow('info','People','12 invitations not accepted yet','people');
     }
     if(r==='manager'){o+='<div class="lbl">Needs attention</div>';
+      if(!S.saleSent)o+=alertRow('warn','Leasing','Unit 54 is being sold: send it to the board','leasenew');
       if(!S.mgmt)o+='<div class="note">The board turned off management access. In Our HOA Office, Morgan would now see a sign-in error. Turn access back on as the board to continue.</div>';
       o+=alertRow('info','Pay',S.inv.i1.status==='approved'?'Coastal Lawn Care $2,450 approved and ready to pay':'1 approved item ready to pay','invoices');
       o+=alertRow('info','Parking','1 guest pass request to review','threads');
@@ -267,6 +275,7 @@ var SCREENS={
     if(r==='bookkeeper'){o+='<div class="lbl">Needs attention</div>';
       o+=alertRow('info','Books',(S.inv.i3.posted?'0':'1')+' approved item not yet entered in the books','invoices');
       if(!S.report)o+=alertRow('warn','Dues','The delinquency report is 33 days old. Upload this month’s.','duesnew');
+      o+=alertRow('info','QuickBooks','New QuickBooks bills go to the board on their own','qbo');
     }
     if(r==='webmaster'){o+='<div class="lbl">Needs attention</div>';
       if(!S.sealAdded)o+=alertRow('warn','Calendar','New sealcoating dates from the contractor','caladd');
@@ -370,6 +379,29 @@ var SCREENS={
     o+='<div class="row" style="cursor:default"><span class="g"><b>October board minutes.pdf</b><br><span class="sub">Nov 2</span></span>'+badge('ok','Public')+'</div>';
     o+='<div class="card mt"><div style="display:flex;justify-content:space-between"><b>Old parking map.pdf</b>'+(S.rmAsked?badge('warn','Removal requested'):badge('ok','Public'))+'</div>'+(S.rmAsked?'<div class="sub mt">The board was asked to remove it. It stays up until a board admin approves.</div>':'<button class="abtn sec" data-act="askremove">Ask the board to remove it</button>')+'</div>';
     return {title:'Documents',body:o};},
+  lease:function(){var o='<div class="card"><div class="sub">Lease renewal · sent by Morgan (Sample Management)</div><b style="font-size:16px">Unit 208 · Avery Cole, tenant</b><div class="sub">Feb 1, 2027 to Jan 31, 2028 · owner Lena Ortiz</div><div class="mt sub">Attached: application.pdf, lease.pdf, background check (phone photos)</div><div class="mt">'+(S.leaseDecided?badge('ok','Approved at the Dec 17 meeting, 5–0'):badge('warn','Waiting for the board'))+'</div></div>';
+    if(!S.leaseDecided)o+='<div class="card mt"><b>Record the meeting decision</b><div class="grid2"><label class="fld"><span>Meeting</span><input value="Board meeting, Dec 17" readonly></label><label class="fld"><span>Vote</span><input value="5 for, 0 against" readonly></label></div><button class="abtn" data-act="leasevote">Record approval</button><div class="sub mt">A director who owns the home can’t vote on it.</div></div>';
+    else o+='<div class="note mt">Management and the owner’s file were updated, and the papers went to Records under Rental &amp; sale files, 2026. The board gets a reminder 60 days before this lease ends.</div>';
+    if(S.saleSent)o+='<div class="card mt"><div style="display:flex;justify-content:space-between"><b>Unit 54 · home sale</b>'+badge('warn','Next board meeting')+'</div><div class="sub">Buyer: Sam Patel · closing Jan 20</div></div>';
+    return {title:'Leasing',back:1,body:o};},
+  leasenew:function(){var o='';
+    if(S.saleSent)o+='<div class="note">Sent to the board: Unit 54 home sale. They decide it at their next meeting, and you’re told the decision.</div>';
+    else o+='<div class="card"><label class="fld" style="margin-top:0"><span>Kind</span><input value="Home sale" readonly></label><label class="fld"><span>Home</span><input value="Unit 54" readonly></label><label class="fld"><span>Buyer</span><input value="Sam Patel" readonly></label><label class="fld"><span>Papers</span><input value="sale-application.pdf, 3 phone photos" readonly></label><button class="abtn" data-act="sendlease">Send to the board</button></div>';
+    o+='<div class="lbl">Decided</div><div class="row" style="cursor:default"><span class="g">Unit 131 lease</span>'+badge('ok','Approved')+'</div>';
+    return {title:'Lease & sale applications',back:1,body:o};},
+  legal:function(){var o='';
+    if(!S.legalOpen)o+='<div class="card"><b>Legal is locked</b><div class="sub mt">Only current directors and the association’s attorney get in. Management, owners and support never see it.</div><label class="fld"><span>Code from your authenticator app</span><input value="482 913" readonly></label><button class="abtn" data-act="legalunlock">Open Legal</button><div class="sub mt">Opens for 12 hours on this device.</div></div>';
+    else{o+='<div class="lbl">Matters</div><button class="row" style="cursor:default"><span class="g"><b>Roof contractor dispute</b><br><span class="sub">New message from Dana Reyes (attorney) · 1 file</span></span>'+badge('info','New')+'</button><div class="row" style="cursor:default"><span class="g"><b>Unit 3 collections</b><br><span class="sub">Board + attorney · 4 messages</span></span></div>';
+      o+='<div class="lbl">Who looked</div><div class="card sub">You opened Legal · just now<br>Dana Reyes posted a message · 1 hr ago<br>Terry Ames opened Legal · yesterday</div>';
+      o+='<div class="note mt">Titles, messages and files are encrypted. Emails and notifications only say there’s something new.</div>';}
+    return {title:'Legal',back:1,body:o};},
+  qbo:function(){var o='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>QuickBooks Online</b>'+badge('ok','Connected')+'</div><div class="sub mt">Palm Cove HOA company · checks for new bills every 15 minutes</div></div>';
+    o+='<div class="lbl">Bills brought in from QuickBooks</div>';
+    o+='<div class="row" style="cursor:default"><span class="g"><span class="strong">Gulf Coast Pest</span><br><span class="sub">Quarterly service · with the bill’s file</span></span><span style="text-align:right"><b>$185</b><br>'+badge('warn','Board approving')+'</span></div>';
+    o+='<div class="row" style="cursor:default"><span class="g"><span class="strong">Coastal Lawn Care</span><br><span class="sub">October landscaping</span></span><span style="text-align:right"><b>$2,450</b><br>'+badge('mute','Paid in QuickBooks')+'</span></div>';
+    if(!S.qbSeen)o+='<button class="abtn" data-act="qbsee">Got it: I keep entering bills in QuickBooks</button>';
+    else o+='<div class="note mt">When the board approves or rejects a bill, the decision is written on that bill in QuickBooks. When you pay it there, it shows as paid here. The app never pays anything.</div>';
+    return {title:'QuickBooks',back:1,body:o};},
   removal:function(){var o='<div class="card"><div class="sub">Removal request from Wes Park (Webmaster)</div><b style="font-size:16px">2019 pool rules.pdf</b><div class="sub">Rules and forms · Public</div><div class="mt">Reason: “Replaced by the 2026 pool rules.”</div><div class="mt">'+(S.rmDecided?badge('ok','Approved: archived and logged'):badge('warn','Waiting for a board admin'))+'</div></div>';
     if(!S.rmDecided)o+='<button class="abtn" data-act="approverm">Approve removal</button><button class="abtn sec">Keep it up</button>';
     else o+='<div class="note mt">Archived, not destroyed. It’s hidden from owners and the website, kept in the records, and can be restored.</div>';
@@ -421,6 +453,10 @@ var ACT={
   posted:function(el){S.inv[el.dataset.id].posted=true;complete('k1');render();toast('Marked entered in the books.');},
   report:function(){S.report=true;complete('k2');render();toast('Sent to the board.');},
   resend:function(){S.resent=true;complete('b6');render();toast('Fresh invitation links sent to 12 owners.');},
+  leasevote:function(){S.leaseDecided=true;complete('b8');render();toast('Recorded. Management was told the board approved it.');},
+  legalunlock:function(){S.legalOpen=true;complete('b9');render();toast('Legal is open for 12 hours. Your visit was logged.');},
+  sendlease:function(){S.saleSent=true;complete('m4');render();toast('Sent. The board was notified.');},
+  qbsee:function(){S.qbSeen=true;complete('k3');render();toast('New QuickBooks bills go to the board on their own.');},
   approverm:function(){S.rmDecided=true;complete('b7');render();toast('Approved. Archived and logged, and it can be restored.');},
   sendreport:function(){S.reported=true;complete('o5');render();toast('Sent to the property manager and the board.');},
   calsee:function(){S.calSeen=true;complete('o6');render();toast('Board meetings show up here as soon as they’re scheduled.');},
